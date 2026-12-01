@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    position: relative;
+    background-color: #0A0A0A;
+  }
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis, html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F2E206;
+}
+
+/* 3D Extruded Text for Portfolio Hero */
+.text-3d-portfolio {
+  color: #FFFFFF;
+  text-shadow:
+    2px 2px 0px #A3960E,
+    4px 4px 0px #8C7D08,
+    6px 6px 0px #706406,
+    8px 8px 0px #544B04,
+    10px 10px 0px #383203,
+    12px 12px 14px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 768px) {
+  .text-3d-portfolio {
+    text-shadow:
+      2px 2px 0px #A3960E,
+      4px 4px 0px #8C7D08,
+      6px 6px 8px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* Custom animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes waveHand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-waving-figure {
+  transform-origin: 70% 80%;
+  animation: waveHand 2.4s ease-in-out infinite;
+}
