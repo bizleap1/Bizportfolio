@@ -7,7 +7,7 @@ export const DesignShowcaseSection = () => {
   const brand = DESIGN_SHOWCASE.find((b) => b.id === activeBrandId) || DESIGN_SHOWCASE[0];
 
   return (
-    <section id="design-showcase" className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section id="design-showcase" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -16,42 +16,44 @@ export const DesignShowcaseSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-8">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-8">
         {/* Intro Divider slide treatment (Page-32): "Our Designs & More's" */}
-        <div className="relative w-full rounded-3xl p-6 sm:p-10 bg-black/60 border border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-8 mb-8 shadow-2xl">
+        <div className="relative w-full rounded-2xl sm:rounded-3xl p-5 sm:p-10 bg-black/60 border border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 mb-2 sm:mb-8 shadow-2xl">
           <div className="flex flex-col items-start">
             {/* Red Star Sparkle Accent */}
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-3xl text-red-500 font-bold select-none">✦</span>
-              <span className="text-xs uppercase tracking-widest text-[#F2E206] font-bold font-mono">
+              <span className="text-2xl sm:text-3xl text-red-500 font-bold select-none">✦</span>
+              <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#F2E206] font-bold font-mono">
                 Creative Studio & Branding
               </span>
             </div>
-            <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-[#F2E206] font-headline tracking-tight leading-none">
+            <h2 className="text-[2.1rem] sm:text-6xl md:text-7xl font-black text-[#F2E206] font-headline tracking-tight leading-none">
               Our Designs & More's
             </h2>
-            <p className="text-zinc-300 font-medium text-base sm:text-lg mt-3 max-w-lg">
+            <p className="text-zinc-300 font-medium text-sm sm:text-lg mt-3 max-w-lg">
               End-to-end brand identity systems, custom packaging, visual language & digital experiences.
             </p>
           </div>
 
           {/* Illustration from Page-32 */}
-          <div className="shrink-0 w-64 sm:w-80">
+          <div className="shrink-0 w-52 sm:w-80">
             <img
               src="/assets/illustrations/designs_team_illustration.png"
               alt="Designers illustration"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain"
             />
           </div>
         </div>
 
         {/* Brand Switcher Tabs */}
-        <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1">
+        <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
           {DESIGN_SHOWCASE.map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveBrandId(item.id)}
-              className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+              className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors duration-200 ${
                 activeBrandId === item.id
                   ? "bg-[#F2E206] text-black shadow-lg shadow-[#F2E206]/20"
                   : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
@@ -63,7 +65,7 @@ export const DesignShowcaseSection = () => {
         </div>
 
         {/* Selected Brand Identity Content Container */}
-        <div className="relative rounded-3xl p-6 sm:p-10 bg-[#0E0E0E] border-2 border-zinc-800 shadow-2xl my-auto">
+        <div className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-10 bg-[#0E0E0E] border-2 border-zinc-800 shadow-2xl my-auto">
           {/* BRAND 1: Masato (Japanese Restaurant) */}
           {brand.id === "masato" && (
             <div className="space-y-8">

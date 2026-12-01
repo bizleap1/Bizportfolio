@@ -70,7 +70,7 @@ export const StatsSection = () => {
     <section
       id="stats"
       ref={sectionRef}
-      className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5"
+      className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5"
     >
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
@@ -80,10 +80,10 @@ export const StatsSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-12 sm:gap-16">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-10 sm:gap-16">
         {/* Heading: About Empowering Brands Inspiring Entrepreneurs */}
         <div className="max-w-3xl">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#F2E206] font-headline tracking-tight leading-tight">
+          <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-black text-[#F2E206] font-headline tracking-tight leading-tight">
             About Empowering{" "}
             <span className="relative inline-block text-[#F2E206] mx-1">
               Brands

@@ -13,7 +13,18 @@
     overflow-x: hidden;
     position: relative;
     background-color: #0A0A0A;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
   }
+}
+
+/* Hide scrollbars cleanly for horizontal pill scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Lenis smooth scroll base rules */

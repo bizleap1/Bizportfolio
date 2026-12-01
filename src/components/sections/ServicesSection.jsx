@@ -28,7 +28,7 @@ export const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="relative w-full flex flex-col justify-center pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section id="services" className="relative w-full flex flex-col justify-center pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -37,30 +37,27 @@ export const ServicesSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-10">
         {/* Title */}
         <div>
-          <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight">
             Our services
           </h2>
         </div>
 
         {/* 5 Yellow-Bordered Rounded Cards Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-4 items-stretch lg:items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 lg:gap-4 items-stretch lg:items-center">
           {SERVICES.map((service) => {
             const isFeatured = service.featured;
 
             return (
               <div
                 key={service.id}
-                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 bg-[#0E0E0E]/90 hover:bg-[#141414] shadow-2xl group ${
+                className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between transition-transform duration-300 bg-[#0E0E0E]/90 hover:bg-[#141414] shadow-2xl group will-change-transform ${
                   isFeatured
-                    ? "border-2 border-[#F2E206] lg:py-10 shadow-[0_0_35px_rgba(242,226,6,0.18)]"
-                    : "border-2 border-[#F2E206]/85 hover:border-[#F2E206] hover:-translate-y-1.5"
+                    ? "border-2 border-[#F2E206] lg:py-10 lg:min-h-[430px] shadow-[0_0_35px_rgba(242,226,6,0.18)]"
+                    : "border-2 border-[#F2E206]/85 hover:border-[#F2E206] hover:-translate-y-1.5 lg:min-h-[390px]"
                 }`}
-                style={{
-                  minHeight: isFeatured ? "430px" : "390px",
-                }}
               >
                 {/* Top: Heading with Yellow Underline */}
                 <div>

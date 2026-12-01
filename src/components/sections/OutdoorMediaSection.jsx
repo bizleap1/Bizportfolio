@@ -4,7 +4,7 @@ import { CurvedDashedArrow } from '../common/Motifs';
 
 export const OutdoorMediaSection = () => {
   return (
-    <section id="outdoor-media" className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section id="outdoor-media" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -13,22 +13,22 @@ export const OutdoorMediaSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-10">
         {/* Title */}
         <div>
-          <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight">
+          <h2 className="text-[2.1rem] sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight leading-tight">
             Print & Out-door Media
           </h2>
         </div>
 
         {/* 2-Column Content: Feature Bullets on Left, 3D Billboard Mockup on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto">
           {/* Feature Bullets */}
           <div className="lg:col-span-5 flex flex-col justify-center relative">
-            <ul className="space-y-6 sm:space-y-8">
+            <ul className="space-y-5 sm:space-y-8">
               {/* Point 1 */}
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
+                <h3 className="text-xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
                   Stand Out Everywhere:
                 </h3>
@@ -39,7 +39,7 @@ export const OutdoorMediaSection = () => {
 
               {/* Point 2 */}
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
+                <h3 className="text-xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
                   Tangible Impact:
                 </h3>
@@ -50,7 +50,7 @@ export const OutdoorMediaSection = () => {
 
               {/* Point 3 */}
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
+                <h3 className="text-xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
                   Strategic Reach:
                 </h3>
@@ -61,7 +61,7 @@ export const OutdoorMediaSection = () => {
 
               {/* Point 4 */}
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
+                <h3 className="text-xl sm:text-3xl font-extrabold text-[#F2E206] font-headline flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
                   Brand That Sticks:
                 </h3>

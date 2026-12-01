@@ -3,7 +3,7 @@ import ZigzagMotif from '../common/ZigzagMotif';
 
 export const InsightsSection = () => {
   return (
-    <section id="insights" className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section id="insights" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -12,19 +12,19 @@ export const InsightsSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-10">
         {/* Title */}
         <div>
-          <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight">
             Our Insights
           </h2>
         </div>
 
         {/* Content Row: Bullets on Left, Instagram Dashboards on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center my-auto">
           {/* Left Column: Bullet List */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <ul className="space-y-6 sm:space-y-8 text-base sm:text-xl md:text-2xl font-bold text-white leading-snug">
+            <ul className="space-y-4 sm:space-y-8 text-base sm:text-xl md:text-2xl font-bold text-white leading-snug">
               <li className="flex items-start gap-4">
                 <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
                 <span>Created top-performing posts & reels, driving highest engagement</span>

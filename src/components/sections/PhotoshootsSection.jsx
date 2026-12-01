@@ -63,7 +63,7 @@ export const PhotoshootsSection = () => {
   return (
     <section
       id="photoshoot"
-      className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5"
+      className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5"
     >
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
@@ -73,20 +73,20 @@ export const PhotoshootsSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-10">
         {/* Title & Switcher */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <div>
-            <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight leading-none">
+            <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-[#F2E206] font-headline tracking-tight leading-none">
               Photoshoot
             </h2>
-            <p className="text-zinc-300 font-medium text-base sm:text-lg mt-2">
+            <p className="text-zinc-300 font-medium text-sm sm:text-lg mt-2">
               Jewelry, Restaurant Ambience, Food & Fitness Production
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Filter Pills (horizontal scroll on mobile, zero wrap jump) */}
+          <div className="w-full sm:w-auto flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {[
               { id: 'all', label: 'All Collections' },
               { id: 'jewelry', label: 'Jewelry' },
@@ -96,7 +96,7 @@ export const PhotoshootsSection = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors duration-200 ${
                   activeCategory === cat.id
                     ? 'bg-[#F2E206] text-black shadow-lg'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
@@ -109,22 +109,22 @@ export const PhotoshootsSection = () => {
         </div>
 
         {/* Gallery Showcases */}
-        <div className="space-y-10">
+        <div className="space-y-6 sm:space-y-10">
           {visibleCollections.map((col) => (
             <div
               key={col.id}
-              className="relative rounded-3xl p-4 sm:p-6 bg-zinc-950/60 border border-zinc-800 shadow-2xl"
+              className="relative rounded-2xl sm:rounded-3xl p-3 sm:p-6 bg-zinc-950/60 border border-zinc-800 shadow-2xl"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="text-sm font-bold text-[#F2E206] uppercase tracking-widest font-headline">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                <span className="text-xs sm:text-sm font-bold text-[#F2E206] uppercase tracking-widest font-headline">
                   {col.code}
                 </span>
-                <span className="text-xs text-zinc-400">{col.subtitle}</span>
+                <span className="text-[11px] sm:text-xs text-zinc-400">{col.subtitle}</span>
               </div>
 
               {!fallbackIds[col.id] ? (
                 <div
-                  className={`relative w-full ${col.aspect} rounded-2xl overflow-hidden border-2 border-[#F2E206]/80 bg-zinc-900 group`}
+                  className={`relative w-full ${col.aspect} rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#F2E206]/80 bg-zinc-900 group`}
                 >
                   <img
                     src={col.image}
@@ -134,7 +134,7 @@ export const PhotoshootsSection = () => {
                     onError={() =>
                       setFallbackIds((prev) => ({ ...prev, [col.id]: true }))
                     }
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700 will-change-transform"
                   />
                 </div>
               ) : (

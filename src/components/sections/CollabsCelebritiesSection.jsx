@@ -4,7 +4,7 @@ import { CurvedDashedArrow } from '../common/Motifs';
 
 export const CollabsCelebritiesSection = () => {
   return (
-    <section id="collabs-celebrities" className="relative w-full flex flex-col justify-between pt-24 sm:pt-28 pb-20 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section id="collabs-celebrities" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -13,14 +13,14 @@ export const CollabsCelebritiesSection = () => {
         <ZigzagMotif width={110} height={46} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-16 sm:gap-20">
+      <div className="max-w-7xl mx-auto w-full flex flex-col gap-12 sm:gap-20">
         {/* BLOCK 1: Our Collaborations & More Team (Page-23) */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12">
           {/* Left: 2x2 Influencer Photo Grid with follower overlays */}
-          <div className="relative w-full max-w-lg shrink-0">
+          <div className="relative w-full max-w-lg shrink-0 px-1.5 sm:px-0">
             {/* Yellow offset accent frame */}
-            <div className="absolute -top-3 -left-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
-            <div className="absolute -bottom-3 -right-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
+            <div className="hidden sm:block absolute -top-3 -left-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
+            <div className="hidden sm:block absolute -bottom-3 -right-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
 
             <div className="relative z-10 grid grid-cols-2 gap-3 p-3 bg-black rounded-3xl border-2 border-zinc-800 shadow-2xl">
               {/* Influencer 1: Helly Shah */}
@@ -77,11 +77,11 @@ export const CollabsCelebritiesSection = () => {
 
           {/* Right: Title & Feature Bullets */}
           <div className="w-full lg:max-w-xl">
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-[#F2E206] font-headline tracking-tight mb-8">
+            <h2 className="text-[2.1rem] sm:text-5xl font-extrabold text-[#F2E206] font-headline tracking-tight mb-5 sm:mb-8 leading-tight">
               Our Collaborations & More Team
             </h2>
 
-            <ul className="space-y-6 text-lg sm:text-2xl font-bold text-white">
+            <ul className="space-y-4 sm:space-y-6 text-base sm:text-2xl font-bold text-white">
               <li>
                 <div className="flex items-center gap-3">
                   <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
@@ -122,18 +122,18 @@ export const CollabsCelebritiesSection = () => {
         </div>
 
         {/* BLOCK 2: Unlock Celebrity Partnerships (Page-24) */}
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 pt-12 border-t border-zinc-800">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 sm:gap-12 pt-8 sm:pt-12 border-t border-zinc-800">
           {/* Left: Text & Categories */}
           <div className="w-full lg:max-w-xl">
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-[#F2E206] font-headline tracking-tight mb-4">
+            <h2 className="text-[2.1rem] sm:text-5xl font-extrabold text-[#F2E206] font-headline tracking-tight mb-3 sm:mb-4 leading-tight">
               Unlock Celebrity Partnerships
             </h2>
 
-            <p className="text-lg sm:text-xl font-medium text-zinc-300 mb-8 leading-relaxed">
+            <p className="text-base sm:text-xl font-medium text-zinc-300 mb-6 sm:mb-8 leading-relaxed">
               We connect your brand with high-profile celebrities and influencers to amplify reach, create buzz, and drive engagement:
             </p>
 
-            <ul className="space-y-4 text-lg sm:text-xl font-bold text-white mb-6">
+            <ul className="space-y-3 sm:space-y-4 text-base sm:text-xl font-bold text-white mb-6">
               <li className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0" />
                 <span>Film & TV Stars</span>
@@ -163,10 +163,10 @@ export const CollabsCelebritiesSection = () => {
           </div>
 
           {/* Right: 2x2 Celebrity Photo Grid */}
-          <div className="relative w-full max-w-lg shrink-0">
+          <div className="relative w-full max-w-lg shrink-0 px-1.5 sm:px-0">
             {/* Yellow offset accent frame */}
-            <div className="absolute -top-3 -left-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
-            <div className="absolute -bottom-3 -right-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
+            <div className="hidden sm:block absolute -top-3 -left-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
+            <div className="hidden sm:block absolute -bottom-3 -right-3 w-32 h-32 bg-[#F2E206] rounded-2xl z-0" />
 
             <div className="relative z-10 grid grid-cols-2 gap-3 p-3 bg-black rounded-3xl border-2 border-zinc-800 shadow-2xl">
               <div className="relative rounded-2xl overflow-hidden aspect-square group">

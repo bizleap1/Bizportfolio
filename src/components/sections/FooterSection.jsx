@@ -23,7 +23,7 @@ export const FooterSection = () => {
   };
 
   return (
-    <footer id="contact" className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-24 px-6 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5 bg-[#080808]">
+    <footer id="contact" className="relative min-h-[85svh] sm:min-h-screen w-full flex flex-col justify-between pt-20 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5 bg-[#080808]">
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-24 right-8 z-20">
         <ZigzagMotif width={110} height={46} />
@@ -56,16 +56,16 @@ export const FooterSection = () => {
       </div>
 
       {/* Centerpiece: Large Animated Headline & Waving Figure */}
-      <div className="relative z-10 my-auto py-12 text-center flex flex-col items-center justify-center">
+      <div className="relative z-10 my-auto py-8 sm:py-12 text-center flex flex-col items-center justify-center">
         {/* Heading & Stick Figure Row */}
         <div className="flex items-end justify-center gap-2 sm:gap-3 flex-nowrap">
           {/* Main Headline */}
-          <h2 className="text-6xl sm:text-8xl md:text-9xl font-black text-[#F2E206] font-headline tracking-tight leading-[0.85] transition-all duration-700">
+          <h2 className="text-5xl sm:text-8xl md:text-9xl font-black text-[#F2E206] font-headline tracking-tight leading-[0.85] transition-colors duration-500">
             {isHindi ? "धन्यवाद" : "Thank You.."}
           </h2>
 
           {/* Crisp upright bowing/gesturing figure aligned to text baseline */}
-          <div className="relative w-14 h-20 sm:w-20 sm:h-28 md:w-24 md:h-32 shrink-0 flex items-end justify-center animate-float-slow">
+          <div className="relative w-11 h-16 sm:w-20 sm:h-28 md:w-24 md:h-32 shrink-0 flex items-end justify-center animate-float-slow will-change-transform">
             <svg
               viewBox="0 0 110 130"
               fill="none"
@@ -92,7 +92,7 @@ export const FooterSection = () => {
         </div>
 
         {/* Social Links Row */}
-        <div className="flex items-center justify-center gap-6 sm:gap-8 mt-10 text-sm sm:text-lg font-bold text-white">
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mt-8 sm:mt-10 text-sm sm:text-lg font-bold text-white">
           <span className="text-zinc-400 font-medium">For More:</span>
           
           <a

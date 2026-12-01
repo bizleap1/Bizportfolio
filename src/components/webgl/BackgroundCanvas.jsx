@@ -165,16 +165,24 @@ function FloatingBlobs({ scrollY, mousePos, reducedMotion }) {
 
 export const BackgroundCanvas = () => {
   const [hasWebGL, setHasWebGL] = useState(true);
+  const [isMobileOrReduced, setIsMobileOrReduced] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [reducedMotion, setReducedMotion] = useState(false);
   const scrollY = useRef(0);
   const mousePos = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    // Check prefers-reduced-motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mediaQuery.matches);
     const handler = (e) => setReducedMotion(e.matches);
     mediaQuery.addEventListener('change', handler);
+
+    const checkSize = () => {
+      setIsMobileOrReduced(window.innerWidth < 768);
+    };
+    checkSize();
+    window.addEventListener('resize', checkSize, { passive: true });
 
     // Track scroll
     const onScroll = () => {
@@ -182,7 +190,7 @@ export const BackgroundCanvas = () => {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Track mouse
+    // Track mouse on desktop only
     const onMouseMove = (e) => {
       mousePos.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       mousePos.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -191,6 +199,7 @@ export const BackgroundCanvas = () => {
 
     return () => {
       mediaQuery.removeEventListener('change', handler);
+      window.removeEventListener('resize', checkSize);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('mousemove', onMouseMove);
     };
@@ -201,30 +210,45 @@ export const BackgroundCanvas = () => {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Fallback CSS base if canvas loading */}
+      {/* Pure dark base */}
       <div className="absolute inset-0 bg-[#0A0A0A]" />
 
-      {hasWebGL && (
-        <Canvas
-          gl={{
-            antialias: false,
-            powerPreference: "high-performance",
-            alpha: false,
-          }}
-          camera={{ position: [0, 0, 1] }}
-          onCreated={({ gl }) => {
-            gl.setClearColor("#0A0A0A");
-          }}
-          onError={() => setHasWebGL(false)}
-          className="w-full h-full"
-        >
-          <GrainPlane reducedMotion={reducedMotion} />
-          <FloatingBlobs
-            scrollY={scrollY}
-            mousePos={mousePos}
-            reducedMotion={reducedMotion}
+      {/* Mobile / Low-power lightweight GPU-composited ambient glows (zero WebGL shader lag) */}
+      {isMobileOrReduced ? (
+        <>
+          <div
+            className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full opacity-[0.06] blur-3xl will-change-transform"
+            style={{ background: 'radial-gradient(circle, #F2E206 0%, transparent 70%)' }}
           />
-        </Canvas>
+          <div
+            className="absolute top-1/4 -right-24 w-64 h-64 rounded-full opacity-[0.05] blur-3xl will-change-transform"
+            style={{ background: 'radial-gradient(circle, #E82688 0%, transparent 70%)' }}
+          />
+        </>
+      ) : (
+        hasWebGL && (
+          <Canvas
+            dpr={[1, 1.25]}
+            gl={{
+              antialias: false,
+              powerPreference: "high-performance",
+              alpha: false,
+            }}
+            camera={{ position: [0, 0, 1] }}
+            onCreated={({ gl }) => {
+              gl.setClearColor("#0A0A0A");
+            }}
+            onError={() => setHasWebGL(false)}
+            className="w-full h-full"
+          >
+            <GrainPlane reducedMotion={reducedMotion} />
+            <FloatingBlobs
+              scrollY={scrollY}
+              mousePos={mousePos}
+              reducedMotion={reducedMotion}
+            />
+          </Canvas>
+        )
       )}
 
       {/* Subtle organic radial vignette overlay matching PDF presentation */}
