@@ -43,10 +43,10 @@ export const StatsSection = () => {
     <section
       id="stats"
       ref={sectionRef}
-      className="relative w-full bg-[#040404] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
+      className="relative w-full bg-[#060606] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
     >
-      {/* Fine Organic Black Paper Grain Texture */}
-      <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
+      {/* Exact Mottled Charcoal Canvas Grain extracted from Slide */}
+      <div className="absolute inset-0 hero-grain opacity-100 pointer-events-none z-0" />
 
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
@@ -57,7 +57,7 @@ export const StatsSection = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-10 md:gap-12">
-        {/* Heading: Poppins SemiBold with tight letter-spacing & clean double-loop red oval */}
+        {/* Heading: Poppins SemiBold with tight tracking & clean tall red loop around Brands */}
         <div className="max-w-3xl">
           <h2 className="text-[1.85rem] sm:text-4xl md:text-[2.65rem] font-semibold text-[#E8D826] font-display tracking-[-0.03em] leading-[1.08]">
             About Empowering{" "}
@@ -94,43 +94,43 @@ export const StatsSection = () => {
           </h2>
         </div>
 
-        {/* Desktop Stair-Stepped Stage + Fine White Dashed Label-to-Label Curves */}
-        <div className="hidden md:block relative w-full h-[350px] lg:h-[390px] mt-2">
-          {/* Segmented Fine Dashed White Connectors linking directly between label rows */}
+        {/* Desktop Stair-Stepped Stage + Exact Slide White Dashed Label-to-Label Connectors */}
+        <div className="hidden md:block relative w-full h-[360px] lg:h-[400px] mt-2">
+          {/* Fine Dashed White Connectors linking tightly between Clients Served . -> Ads Spend -> Students */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-0"
-            viewBox="0 0 1200 380"
+            viewBox="0 0 1200 400"
             fill="none"
             preserveAspectRatio="none"
           >
-            {/* Curve 1: Clients Served . (dot)  ~~~>  (dot) Ads Spend */}
+            {/* Curve 1: Clients Served. (x=285,y=46) -> deep dip -> gentle flat entry to Ads Spend (x=526,y=84) */}
             <path
-              d="M 296 46 C 342 4, 385 6, 408 58 C 425 100, 462 72, 544 56"
+              d="M 285 46 C 325 2, 362 12, 378 64 C 394 114, 438 106, 526 84"
               stroke="#FFFFFF"
-              strokeWidth="2.2"
-              strokeDasharray="5 6"
+              strokeWidth="2.3"
+              strokeDasharray="4 6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="296" cy="46" r="4" fill="#FFFFFF" />
-            <circle cx="544" cy="56" r="4" fill="#FFFFFF" />
+            <circle cx="285" cy="46" r="4" fill="#FFFFFF" />
+            <circle cx="526" cy="84" r="4" fill="#FFFFFF" />
 
-            {/* Curve 2: Ads Spend (dot)  ~~~>  (dot) Students */}
+            {/* Curve 2: Ads Spend (x=706,y=86) -> flat-right arch -> sharp S-dip -> Students (x=906,y=244) */}
             <path
-              d="M 716 58 C 795 46, 855 58, 840 135 C 828 202, 875 224, 940 246"
+              d="M 706 86 C 774 70, 824 80, 812 134 C 800 186, 822 214, 906 244"
               stroke="#FFFFFF"
-              strokeWidth="2.2"
-              strokeDasharray="5 6"
+              strokeWidth="2.3"
+              strokeDasharray="4 6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="716" cy="58" r="4" fill="#FFFFFF" />
-            <circle cx="940" cy="246" r="4" fill="#FFFFFF" />
+            <circle cx="706" cy="86" r="4" fill="#FFFFFF" />
+            <circle cx="906" cy="244" r="4" fill="#FFFFFF" />
           </svg>
 
           {/* Stat 1: Top-Left */}
           <div className="absolute top-[7%] left-[4%] lg:left-[5%] flex flex-col items-center text-center z-10">
-            <span className="text-xl lg:text-[1.6rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
+            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
               Clients Served .
             </span>
             <div className="text-6xl lg:text-[4.65rem] font-normal text-white font-condensed tracking-normal leading-[0.95]">
@@ -138,9 +138,9 @@ export const StatsSection = () => {
             </div>
           </div>
 
-          {/* Stat 2: Center Step Down */}
-          <div className="absolute top-[11%] left-[52.5%] -translate-x-1/2 flex flex-col items-center text-center z-10">
-            <span className="text-xl lg:text-[1.6rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
+          {/* Stat 2: Center Step Down (tight dots flanking "Ads Spend") */}
+          <div className="absolute top-[16.5%] left-[51.5%] -translate-x-1/2 flex flex-col items-center text-center z-10">
+            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
               Ads Spend
             </span>
             <div className="text-6xl lg:text-[4.65rem] font-normal text-white font-condensed tracking-normal leading-[0.95] whitespace-nowrap">
