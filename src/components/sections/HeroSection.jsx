@@ -11,48 +11,48 @@ export const HeroSection = () => {
       {/* Deep charcoal textured noise grain matching reference cover backdrop */}
       <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
 
-      {/* Top Bar: Logo top-left & 2026 top-right */}
+      {/* Top Bar: Original Bizleap Logo top-left & Poppins Bold 2026 top-right */}
       <header className="relative z-20 w-full flex items-start justify-between">
         <a href="#" aria-label="Bizleap Home" className="inline-block">
           <BizleapLogo size="normal" />
         </a>
-        <span className="text-white font-display font-bold text-sm sm:text-base md:text-lg tracking-wide select-none pt-1">
+        <span className="text-white font-display font-bold text-sm sm:text-base tracking-wide select-none pt-1">
           2026
         </span>
       </header>
 
-      {/* Center Hero Block: *Portfolio + right-aligned tagline */}
+      {/* Center Hero Block: *Portfolio (Montserrat ExtraBold) + Let's make your socials sell for you (Poppins Bold) */}
       <div className="relative z-20 w-full flex-1 flex flex-col items-center justify-center my-auto py-8">
         <div className="inline-flex flex-col items-center sm:items-end max-w-full">
           {/* Main 3D Title with 8-ray flat-cut Asterisk centered right behind top-left vertex of 'P' */}
           <div className="relative inline-block">
-            <div className="absolute -top-0.5 -left-4 sm:top-0.5 sm:-left-8 md:top-1 md:-left-10 z-0 w-10 h-10 sm:w-20 sm:h-20 md:w-[92px] md:h-[92px] pointer-events-none">
+            <div className="absolute top-0 -left-3.5 sm:top-1 sm:-left-7 md:top-1.5 md:-left-8 z-0 w-9 h-9 sm:w-[72px] sm:h-[72px] md:w-[86px] md:h-[86px] pointer-events-none">
               <AsteriskStar size="100%" className="w-full h-full" />
             </div>
 
             <h1
               ref={headlineRef}
-              className="relative z-10 text-[4.2rem] xs:text-[5rem] sm:text-[8.75rem] md:text-[11.5rem] lg:text-[13.5rem] font-extrabold tracking-[-0.025em] leading-[0.94] text-3d-portfolio font-display select-none"
+              className="relative z-10 text-[3.9rem] xs:text-[4.65rem] sm:text-[8.25rem] md:text-[10.8rem] lg:text-[12.8rem] font-extrabold tracking-[-0.03em] leading-[0.94] text-3d-portfolio font-cover select-none"
             >
               Portfolio
             </h1>
           </div>
 
-          {/* Tagline right-aligned close under right half of Portfolio */}
-          <p className="text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[1.68rem] font-bold text-white tracking-normal mt-1 sm:-mt-1 text-center sm:text-right font-display">
-            Let&apos;s make your <span className="text-[#ECE006] font-extrabold">socials</span> sell for you
+          {/* One font & weight across the line (Poppins Bold); only "socials" changes to yellow */}
+          <p className="text-sm xs:text-base sm:text-xl md:text-2xl lg:text-[1.65rem] font-bold text-white tracking-normal mt-1.5 sm:mt-0 text-center sm:text-right font-display">
+            Let&apos;s make your <span className="text-[#ECE006]">socials</span> sell for you
           </p>
         </div>
       </div>
 
       {/* Bottom Information Row */}
       <footer className="relative z-20 w-full flex flex-row items-end justify-between gap-4 pt-4">
-        {/* Contact info bottom-left over the gradient amber dome */}
+        {/* Contact: (Poppins Bold) + numbers (Poppins Regular) */}
         <div className="flex flex-col items-start text-left">
-          <span className="text-sm sm:text-lg md:text-xl font-bold text-white leading-tight mb-0.5 font-display">
+          <span className="text-sm sm:text-base md:text-lg font-bold text-white leading-tight mb-0.5 font-display">
             Contact :
           </span>
-          <div className="flex flex-wrap items-center gap-1 text-white/95 font-normal text-xs sm:text-base md:text-[1.05rem] tracking-wide">
+          <div className="flex flex-wrap items-center gap-1 text-white font-normal text-xs sm:text-sm md:text-base tracking-wide font-display">
             <a href={`tel:${CONTACT_INFO.phones[0]}`} className="hover:text-[#ECE006] transition-colors">
               {CONTACT_INFO.phones[0]}
             </a>
@@ -63,14 +63,14 @@ export const HeroSection = () => {
           </div>
         </div>
 
-        {/* Email info bottom-right */}
+        {/* Email: (Poppins Bold) + email address (Poppins Regular) */}
         <div className="flex flex-col items-end text-right">
-          <span className="text-sm sm:text-lg md:text-xl font-bold text-white leading-tight mb-0.5 font-display">
+          <span className="text-sm sm:text-base md:text-lg font-bold text-white leading-tight mb-0.5 font-display">
             Email:
           </span>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
-            className="text-white/95 hover:text-[#ECE006] transition-colors font-normal text-xs sm:text-base md:text-[1.05rem] tracking-wide"
+            className="text-white hover:text-[#ECE006] transition-colors font-normal text-xs sm:text-sm md:text-base tracking-wide font-display"
           >
             {CONTACT_INFO.email}
           </a>
