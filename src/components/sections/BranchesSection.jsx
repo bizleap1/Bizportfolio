@@ -76,47 +76,48 @@ export const BranchesSection = () => {
       </div>
 
       {/* Desktop Overlay: Wavy Yellow Dashed Route + Aligned Pins & Tilted City Labels */}
-      <div className="hidden md:block absolute inset-x-0 bottom-0 h-[210px] pointer-events-none z-20">
-        {/* Continuous Sine-Wave Yellow Dashed Connector Line across all 3 columns */}
+      <div className="hidden md:block absolute inset-x-0 bottom-0 h-[215px] pointer-events-none z-20">
+        {/* Continuous Smooth Sine-Wave Yellow Dashed Connector across all 3 columns */}
         <svg
-          className="absolute inset-x-0 bottom-3 w-full h-[140px]"
-          viewBox="0 0 1200 140"
+          className="absolute inset-x-0 bottom-2 w-full h-[145px]"
+          viewBox="0 0 1200 145"
           fill="none"
           preserveAspectRatio="none"
         >
           <path
-            d="M 132 104 C 205 98, 255 26, 305 28 C 355 30, 388 126, 445 124 C 502 122, 535 66, 588 66 C 641 66, 675 126, 732 124 C 789 122, 825 28, 880 28 C 935 28, 985 98, 1055 104"
+            d="M 124 118 C 195 118, 225 58, 286 58 C 348 58, 372 116, 434 116 C 505 116, 540 58, 600 58 C 660 58, 695 116, 766 116 C 828 116, 852 58, 914 58 C 975 58, 1005 118, 1068 118"
             stroke="#ECE006"
             strokeWidth="2.8"
             strokeDasharray="8 9"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
-          {/* 3 Oval/Circular Yellow Route Anchors directly beneath Nagpur, Pune, Mumbai */}
-          <ellipse cx="132" cy="104" rx="9" ry="4.5" fill="#ECE006" />
-          <circle cx="588" cy="66" r="6" fill="#ECE006" />
-          <ellipse cx="1055" cy="104" rx="9" ry="4.5" fill="#ECE006" />
+          {/* 3 Anchor Dots sitting cleanly BELOW Nagpur, Pune, and Mumbai */}
+          <ellipse cx="124" cy="118" rx="9" ry="4" fill="#ECE006" />
+          <circle cx="600" cy="58" r="6" fill="#ECE006" />
+          <ellipse cx="1068" cy="118" rx="9" ry="4" fill="#ECE006" />
         </svg>
 
-        {/* Nagpur Pin & Counter-Clockwise Tilted Label */}
-        <div className="absolute left-[11%] bottom-[58px] -translate-x-1/2 flex flex-col items-center">
-          <YellowTeardropPin className="w-10 h-[52px] mb-1 -ml-3" />
-          <span className="-rotate-[10deg] text-[1.9rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+        {/* Nagpur Pin & Counter-Clockwise Tilted Label directly above dot x=10.3% (124/1200) */}
+        <div className="absolute left-[10.3%] bottom-[44px] -translate-x-1/2 flex flex-col items-center">
+          <YellowTeardropPin className="w-10 h-[52px] mb-1 -ml-4" />
+          <span className="-rotate-[11deg] text-[1.95rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
             Nagpur
           </span>
         </div>
 
-        {/* Pune Pin & Label at Crest */}
-        <div className="absolute left-[49%] bottom-[96px] -translate-x-1/2 flex flex-col items-center">
+        {/* Pune Pin & Level Label directly above crest dot x=50% (600/1200) */}
+        <div className="absolute left-[50%] bottom-[103px] -translate-x-1/2 flex flex-col items-center">
           <YellowTeardropPin className="w-10 h-[52px] mb-1.5" />
-          <span className="text-[1.9rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+          <span className="text-[1.95rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
             Pune
           </span>
         </div>
 
-        {/* Mumbai Pin & Clockwise Tilted Label */}
-        <div className="absolute left-[87.9%] bottom-[58px] -translate-x-1/2 flex flex-col items-center">
-          <YellowTeardropPin className="w-10 h-[52px] mb-1 ml-3" />
-          <span className="rotate-[10deg] text-[1.9rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+        {/* Mumbai Pin & Clockwise Tilted Label directly above dot x=89% (1068/1200) */}
+        <div className="absolute left-[89%] bottom-[44px] -translate-x-1/2 flex flex-col items-center">
+          <YellowTeardropPin className="w-10 h-[52px] mb-1 ml-4" />
+          <span className="rotate-[11deg] text-[1.95rem] lg:text-[2.25rem] font-extrabold text-white font-display tracking-tight leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
             Mumbai
           </span>
         </div>
