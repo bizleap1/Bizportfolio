@@ -3,205 +3,155 @@ import ZigzagMotif from '../common/ZigzagMotif';
 import { DESIGN_SHOWCASE } from '../../data/portfolioData';
 
 export const DesignShowcaseSection = () => {
-  const [activeBrandId, setActiveBrandId] = useState("masato");
+  const [activeBrandId, setActiveBrandId] = useState('masato');
   const brand = DESIGN_SHOWCASE.find((b) => b.id === activeBrandId) || DESIGN_SHOWCASE[0];
 
   return (
-    <section id="design-showcase" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
-      {/* Decorative Corner Motifs */}
-      <div className="hidden sm:block absolute top-24 right-8 z-20">
-        <ZigzagMotif width={110} height={46} />
-      </div>
-      <div className="hidden sm:block absolute bottom-6 left-8 z-20">
-        <ZigzagMotif width={110} height={46} />
-      </div>
+    <section
+      id="design-showcase"
+      className="relative w-full bg-[#040404] flex flex-col overflow-hidden z-10"
+    >
+      {/* Part 1: Full-Bleed Intro Cover ("Our Designs & More's" — Page-32) */}
+      <div className="relative w-full py-20 sm:py-28 px-5 sm:px-10 md:px-14 overflow-hidden">
+        <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-8">
-        {/* Intro Divider slide treatment (Page-32): "Our Designs & More's" */}
-        <div className="relative w-full rounded-2xl sm:rounded-3xl p-5 sm:p-10 bg-black/60 border border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 mb-2 sm:mb-8 shadow-2xl">
-          <div className="flex flex-col items-start">
-            {/* Red Star Sparkle Accent */}
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl sm:text-3xl text-red-500 font-bold select-none">✦</span>
-              <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#F2E206] font-bold font-mono">
-                Creative Studio & Branding
-              </span>
-            </div>
-            <h2 className="text-[2.1rem] sm:text-6xl md:text-7xl font-black text-[#F2E206] font-headline tracking-tight leading-none">
-              Our Designs & More's
+        {/* Top-Left Yellow Organic Wave Shape */}
+        <svg
+          className="hidden sm:block absolute top-0 left-0 w-36 h-24 md:w-48 md:h-28 pointer-events-none z-10"
+          viewBox="0 0 200 110"
+          fill="none"
+        >
+          <path
+            d="M0 0 H185 C155 48, 120 35, 85 68 C55 96, 22 84, 0 110 Z"
+            fill="#F8B818"
+          />
+        </svg>
+
+        {/* Corner Zigzags */}
+        <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
+          <ZigzagMotif width={78} height={36} />
+        </div>
+        <div className="hidden sm:block absolute bottom-2 left-4 md:left-8 z-20 pointer-events-none">
+          <ZigzagMotif width={74} height={34} />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-10">
+          {/* Left: Stacked Title + 3 Red Sparkle Stars at 'O' */}
+          <div className="relative inline-block">
+            <svg
+              className="absolute -top-6 -left-6 sm:-top-8 sm:-left-8 w-14 h-14 sm:w-20 sm:h-20 pointer-events-none z-0"
+              viewBox="0 0 100 100"
+              fill="none"
+            >
+              <path
+                d="M52 24 L58 46 L80 52 L58 58 L52 80 L46 58 L24 52 L46 46 Z"
+                fill="#E52E2E"
+              />
+              <path
+                d="M22 14 L25 23 L34 26 L25 29 L22 38 L19 29 L10 26 L19 23 Z"
+                fill="#E52E2E"
+              />
+              <path
+                d="M78 16 L80 23 L87 25 L80 27 L78 34 L76 27 L69 25 L76 23 Z"
+                fill="#E52E2E"
+              />
+            </svg>
+
+            <h2 className="relative z-10 text-[2.75rem] sm:text-6xl md:text-[4.5rem] font-bold text-[#F2E206] font-cover tracking-[-0.03em] leading-[0.98]">
+              Our
+              <br />
+              Designs &amp;
+              <br />
+              More&apos;s
             </h2>
-            <p className="text-zinc-300 font-medium text-sm sm:text-lg mt-3 max-w-lg">
-              End-to-end brand identity systems, custom packaging, visual language & digital experiences.
-            </p>
           </div>
 
-          {/* Illustration from Page-32 */}
-          <div className="shrink-0 w-52 sm:w-80">
+          {/* Right: Designers Illustration cleanly blended */}
+          <div className="w-60 sm:w-80 md:w-[390px] shrink-0">
             <img
               src="/assets/illustrations/designs_team_illustration.png"
               alt="Designers illustration"
               loading="lazy"
               decoding="async"
-              className="w-full h-auto object-contain"
+              className="w-full h-auto object-contain mix-blend-lighten"
             />
           </div>
         </div>
+      </div>
 
-        {/* Brand Switcher Tabs */}
-        <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
-          {DESIGN_SHOWCASE.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveBrandId(item.id)}
-              className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors duration-200 ${
-                activeBrandId === item.id
-                  ? "bg-[#F2E206] text-black shadow-lg shadow-[#F2E206]/20"
-                  : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
-              }`}
-            >
-              {item.name} ({item.subtitle})
-            </button>
-          ))}
-        </div>
+      {/* Part 2: Interactive Brand Board Showcase (Pages 33-38) */}
+      <div className="relative w-full py-12 sm:py-16 px-5 sm:px-10 md:px-14">
+        <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
 
-        {/* Selected Brand Identity Content Container */}
-        <div className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-10 bg-[#0E0E0E] border-2 border-zinc-800 shadow-2xl my-auto">
-          {/* BRAND 1: Masato (Japanese Restaurant) */}
-          {brand.id === "masato" && (
-            <div className="space-y-8">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
-                <div>
-                  <h3 className="text-4xl sm:text-5xl font-black text-white font-headline">
-                    Masato <span className="text-red-500 font-serif">マサト</span>
-                  </h3>
-                  <p className="text-[#F2E206] font-semibold text-sm sm:text-base mt-1">
-                    Japanese Restaurant & Contemporary Asian Bistro
-                  </p>
-                </div>
-                {/* Traditional Japanese Swatches */}
-                <div className="flex items-center gap-2">
-                  {brand.colors.map((c, i) => (
-                    <div key={i} className="flex flex-col items-center">
-                      <div
-                        className="w-8 h-8 rounded-full border border-white/20 shadow-md"
-                        style={{ backgroundColor: c.hex }}
-                        title={`${c.name} (${c.pms})`}
-                      />
-                      <span className="text-[9px] text-zinc-400 font-mono mt-1">{c.name.split(" ")[0]}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-8">
+          {/* Switcher Tabs */}
+          <div className="flex flex-nowrap items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            {DESIGN_SHOWCASE.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveBrandId(item.id)}
+                className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-colors duration-200 ${
+                  activeBrandId === item.id
+                    ? 'bg-[#ECE006] text-black'
+                    : 'bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800'
+                }`}
+              >
+                {item.name} ({item.subtitle})
+              </button>
+            ))}
+          </div>
 
-              {/* Full Brand Board Image from Page-33 */}
-              <div className="relative rounded-2xl overflow-hidden border border-zinc-800 group shadow-2xl">
+          {/* Crisp Presentation Board with Yellow L-Brackets matching Pages 33-38 */}
+          <div className="relative">
+            <div className="hidden sm:block absolute -top-2.5 -left-2.5 w-24 h-24 border-t-[8px] border-l-[8px] border-[#ECE006] z-20 pointer-events-none" />
+            <div className="hidden sm:block absolute -bottom-2.5 -right-2.5 w-24 h-24 border-b-[8px] border-r-[8px] border-[#ECE006] z-20 pointer-events-none" />
+
+            {brand.id === 'masato' && (
+              <div className="overflow-hidden bg-black">
                 <img
                   src={brand.fullBoard}
                   alt="Masato Brand Identity Presentation"
-                  className="w-full h-auto object-cover group-hover:scale-101 transition-transform duration-700"
+                  className="w-full h-auto object-cover"
                 />
               </div>
-            </div>
-          )}
+            )}
 
-          {/* BRAND 2: Padharo Sa (Rajasthani Restaurant) */}
-          {brand.id === "padharo_sa" && (
-            <div className="space-y-8">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
-                <div>
-                  <h3 className="text-4xl sm:text-5xl font-black text-[#F8BC1B] font-lobster">
-                    Padharo Sa
-                  </h3>
-                  <p className="text-zinc-300 font-semibold text-sm sm:text-base mt-1">
-                    The Rajasthani Style Restaurant — Heritage Branding & Digital App
-                  </p>
-                </div>
-
-                {/* Color Swatches */}
-                <div className="flex items-center gap-2">
-                  {brand.colors.map((c, i) => (
-                    <div key={i} className="flex flex-col items-center">
-                      <div
-                        className="w-8 h-8 rounded-full border border-white/20 shadow-md"
-                        style={{ backgroundColor: c.hex }}
-                        title={c.name}
-                      />
-                      <span className="text-[9px] text-zinc-400 font-mono mt-1">{c.hex}</span>
-                    </div>
-                  ))}
-                </div>
+            {brand.id === 'padharo_sa' && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-black p-1">
+                <img
+                  src={brand.showcaseImg}
+                  alt="Padharo Sa Menu & Ordering App"
+                  className="w-full h-auto object-cover"
+                />
+                <img
+                  src={brand.identityImg}
+                  alt="Padharo Sa Identity Guidelines & Typography"
+                  className="w-full h-auto object-cover"
+                />
               </div>
+            )}
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-                <div className="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-                  <img
-                    src={brand.showcaseImg}
-                    alt="Padharo Sa Menu & Ordering App"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-                  <img
-                    src={brand.identityImg}
-                    alt="Padharo Sa Identity Guidelines & Typography"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* BRAND 3: N.Y Postcards */}
-          {brand.id === "ny_postcards" && (
-            <div className="space-y-6">
-              <div className="border-b border-zinc-800 pb-4">
-                <h3 className="text-4xl sm:text-5xl font-black text-amber-200 font-serifDisplay tracking-wide">
-                  N.Y POSTCARDS
-                </h3>
-                <p className="text-amber-100/70 font-semibold text-sm sm:text-base mt-1">
-                  Vintage Sepia-Toned Postcard Archive Website
-                </p>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+            {brand.id === 'ny_postcards' && (
+              <div className="overflow-hidden bg-black">
                 <img
                   src={brand.showcaseImg}
                   alt="N.Y Postcards Website Archive"
                   className="w-full h-auto object-cover"
                 />
               </div>
+            )}
 
-              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-                {brand.description}
-              </p>
-            </div>
-          )}
-
-          {/* BRAND 4: Coca-Cola Crafted Seltzers */}
-          {brand.id === "coca_cola" && (
-            <div className="space-y-6">
-              <div className="border-b border-zinc-800 pb-4">
-                <h3 className="text-4xl sm:text-5xl font-black text-red-500 font-headline">
-                  Coca-Cola <span className="text-white text-3xl font-serif">Crafted Seltzers</span>
-                </h3>
-                <p className="text-[#F2E206] font-semibold text-sm sm:text-base mt-1">
-                  {brand.tagline}
-                </p>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+            {brand.id === 'coca_cola' && (
+              <div className="overflow-hidden bg-black">
                 <img
                   src={brand.showcaseImg}
                   alt="Coca-Cola Crafted Seltzers Storefront Window"
                   className="w-full h-auto object-cover"
                 />
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
-
-        <div className="h-4" />
       </div>
     </section>
   );
