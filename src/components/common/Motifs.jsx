@@ -31,29 +31,29 @@ export const AsteriskStar = ({ className = "", size = 60 }) => {
 export const CurvedDashedArrow = ({
   className = "",
   flip = false,
-  width = 86,
-  height = 96,
+  width = 88,
+  height = 88,
   strokeColor = "#ECE006",
 }) => {
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 110 120"
+      viewBox="0 0 110 110"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`pointer-events-none select-none ${flip ? "-scale-x-100" : ""} ${className}`}
     >
-      {/* Curving cursive dashed path with loop-de-loop */}
+      {/* Smooth horizontal-tail -> wide round loop -> diagonal up-right sweep */}
       <path
-        d="M 10 110 C 42 106, 70 86, 68 58 C 66 42, 42 44, 42 62 C 42 78, 72 78, 76 46 C 78 32, 74 22, 70 16"
+        d="M 6 102 C 38 100, 56 80, 48 56 C 41 39, 17 42, 20 60 C 23 76, 56 72, 72 42 C 79 29, 85 20, 89 14"
         stroke={strokeColor}
-        strokeWidth="2.8"
-        strokeDasharray="6 6"
+        strokeWidth="2.6"
+        strokeDasharray="6 5"
         strokeLinecap="round"
       />
-      {/* Solid filled triangular arrowhead */}
-      <polygon points="69,6 60,20 75,18" fill={strokeColor} />
+      {/* Solid filled triangular arrowhead tilted along exit tangent */}
+      <polygon points="94,5 81,13 94,21" fill={strokeColor} />
     </svg>
   );
 };

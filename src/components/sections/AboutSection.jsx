@@ -56,7 +56,7 @@ export const AboutSection = () => {
         />
 
         {/* Akshat Label + Looped Arrow staggered higher */}
-        <div className="absolute top-[25%] lg:top-[22%] left-[31%] lg:left-[32.5%] z-20 flex flex-col items-center text-center">
+        <div className="absolute top-[23%] lg:top-[21%] left-[31%] lg:left-[32%] z-20 flex flex-col items-center text-center">
           <h3 className="text-[1.45rem] lg:text-[1.75rem] font-semibold text-white font-display tracking-tight leading-tight whitespace-nowrap">
             Akshat Soni
           </h3>
@@ -64,14 +64,14 @@ export const AboutSection = () => {
             Chief Executive Officer (CEO)
           </p>
           <CurvedDashedArrow
-            width={68}
+            width={78}
             height={78}
-            className="mt-1 -ml-8 text-[#E2D228]"
+            className="mt-1.5 -ml-14 text-[#E2D228]"
           />
         </div>
 
         {/* Kaushal Label + Looped Arrow staggered lower-middle */}
-        <div className="absolute bottom-[4%] right-[32.5%] lg:right-[32%] z-20 flex flex-col items-center text-center">
+        <div className="absolute bottom-5 lg:bottom-6 right-[31%] lg:right-[30.5%] z-20 flex flex-col items-center text-center">
           <h3 className="text-[1.45rem] lg:text-[1.75rem] font-semibold text-white font-display tracking-tight leading-tight whitespace-nowrap">
             Kaushal Banginwar
           </h3>
@@ -79,10 +79,10 @@ export const AboutSection = () => {
             Chief Technology Officer (CTO)
           </p>
           <CurvedDashedArrow
-            width={76}
-            height={88}
+            width={86}
+            height={82}
             flip
-            className="mt-1 ml-12 text-[#E2D228]"
+            className="mt-1.5 ml-20 text-[#E2D228]"
           />
         </div>
 
