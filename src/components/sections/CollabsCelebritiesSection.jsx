@@ -9,13 +9,13 @@ export const CollabsCelebritiesSection = () => {
       className="relative w-full bg-[#040404] flex flex-col overflow-hidden z-10"
     >
       {/* BLOCK 1: Our Collaborations & More Team (Page-23) */}
-      <div className="relative w-full pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden">
+      <div className="relative w-full pt-20 sm:pt-24 pb-20 sm:pb-28 px-5 sm:px-10 md:px-14 overflow-x-clip">
         <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
 
         <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
           <ZigzagMotif width={78} height={36} />
         </div>
-        <div className="hidden sm:block absolute -bottom-2 left-4 md:left-8 z-20 pointer-events-none">
+        <div className="hidden sm:block absolute bottom-2 left-4 md:left-8 z-20 pointer-events-none">
           <ZigzagMotif width={74} height={34} />
         </div>
 
@@ -25,79 +25,59 @@ export const CollabsCelebritiesSection = () => {
             Our Collaborations &amp; More Team
           </h2>
 
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
-            {/* Left: Seamless 2x2 Grid with Sharp Yellow L-Brackets (zero outer dark padding card) */}
-            <div className="relative w-full max-w-[490px] shrink-0">
-              {/* Top-left and bottom-right solid yellow brackets */}
-              <div className="hidden sm:block absolute -top-3 -left-3 w-28 h-28 bg-[#ECE006] z-0" />
-              <div className="hidden sm:block absolute -bottom-3 -right-3 w-28 h-28 bg-[#ECE006] z-0" />
+          <div className="relative flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-16">
+            {/* Left: Crisp HD 2x2 Grid with Exact Yellow L-Brackets matching Page-23 */}
+            <div className="relative w-full max-w-[530px] shrink-0">
+              {/* Top-left horizontal-wide yellow L-bracket and bottom-right vertical-tall yellow L-bracket */}
+              <div className="hidden sm:block absolute -top-3.5 -left-3.5 w-44 h-44 bg-[#ECE006] z-0" />
+              <div className="hidden sm:block absolute -bottom-3.5 -right-3.5 w-40 h-40 bg-[#ECE006] z-0" />
 
-              <div className="relative z-10 grid grid-cols-2 border border-[#ECE006] bg-black shadow-2xl">
-                <div className="relative aspect-[4/3.6] overflow-hidden group">
+              <div className="relative z-10 grid grid-cols-2 border border-[#ECE006] bg-black shadow-2xl aspect-[1148/1013]">
+                <div className="relative overflow-hidden group">
                   <img
                     src="/assets/collabs/collab1_helly_shah.jpg"
-                    alt="Helly Shah Collaboration"
+                    alt="Helly Shah - 4.2M followers"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-black/95 px-2.5 py-1.5 text-left border-t border-white/10">
-                    <span className="text-[10px] sm:text-[11px] font-bold text-white block leading-tight">
-                      Helly Shah
-                    </span>
-                    <div className="flex items-center justify-between text-[8px] sm:text-[9px] text-zinc-300 mt-0.5">
-                      <span>807 posts</span>
-                      <span>4.2M followers</span>
-                      <span>478 following</span>
-                    </div>
-                  </div>
                 </div>
 
-                <div className="relative aspect-[4/3.6] overflow-hidden group">
+                <div className="relative overflow-hidden group">
                   <img
                     src="/assets/collabs/collab2_nita_shilimkar.jpg"
-                    alt="Nita Shilimkar Collaboration"
+                    alt="Nita Shilimkar - 11.6M followers"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-black/95 px-2.5 py-1.5 text-left border-t border-white/10">
-                    <span className="text-[10px] sm:text-[11px] font-bold text-white block leading-tight">
-                      NitaShilimkar
-                    </span>
-                    <div className="flex items-center justify-between text-[8px] sm:text-[9px] text-zinc-300 mt-0.5">
-                      <span>1,689 posts</span>
-                      <span>11.6M followers</span>
-                      <span>116 following</span>
-                    </div>
-                  </div>
                 </div>
 
-                <div className="relative aspect-[4/3.6] overflow-hidden group">
+                <div className="relative overflow-hidden group">
                   <img
                     src="/assets/collabs/collab3_yellow_dress.jpg"
                     alt="Brand Commercial Face"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
-                <div className="relative aspect-[4/3.6] overflow-hidden group">
+                <div className="relative overflow-hidden group">
                   <img
                     src="/assets/collabs/collab4_pink_dress.jpg"
                     alt="Regional UGC Creator"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Right: Clean Feature List + Looped Dashed Arrow matching Page-23 */}
-            <div className="relative w-full lg:flex-1 font-display">
-              <ul className="space-y-5 sm:space-y-6 text-lg sm:text-2xl font-medium text-white">
+            {/* Right: Clean Feature List + Exact Looped Dashed Yellow Arrow matching Page-23 */}
+            <div className="relative w-full lg:flex-1 font-display lg:pt-2">
+              <ul className="space-y-6 sm:space-y-7 text-lg sm:text-[1.45rem] font-semibold text-white">
                 <li>
                   <div className="flex items-center gap-3.5">
                     <span className="w-2 h-2 rounded-full bg-white shrink-0" />
@@ -105,7 +85,7 @@ export const CollabsCelebritiesSection = () => {
                   </div>
                   <a
                     href="#contact"
-                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5"
+                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5 font-medium"
                   >
                     Link
                   </a>
@@ -118,7 +98,7 @@ export const CollabsCelebritiesSection = () => {
                   </div>
                   <a
                     href="#contact"
-                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5"
+                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5 font-medium"
                   >
                     Link
                   </a>
@@ -131,7 +111,7 @@ export const CollabsCelebritiesSection = () => {
                   </div>
                   <a
                     href="#contact"
-                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5"
+                    className="ml-6 text-base sm:text-xl text-[#4F78FF] underline decoration-[#4F78FF] hover:text-[#ECE006] transition-colors inline-block mt-0.5 font-medium"
                   >
                     Link
                   </a>
@@ -142,19 +122,31 @@ export const CollabsCelebritiesSection = () => {
                     <span className="w-2 h-2 rounded-full bg-white shrink-0" />
                     <span>Target Newspapers</span>
                   </div>
-                  <p className="text-zinc-200 text-sm sm:text-lg font-normal mt-1.5 ml-6 leading-[1.45] max-w-md">
+                  <p className="text-zinc-200 text-sm sm:text-[1.08rem] font-normal mt-1.5 ml-6 leading-[1.48] max-w-md">
                     Times of India Dainik Bhaskar (Hindi)
                     <br className="hidden sm:inline" /> Sakal (Marathi) Gujarati Samchar
                     <br className="hidden sm:inline" /> (Gujarati) Ajit (Punjabi)
                   </p>
                 </li>
               </ul>
-
-              {/* Looped Arrow pointing from bottom-left up toward Target Newspapers */}
-              <div className="hidden lg:block absolute -bottom-16 -left-16 pointer-events-none">
-                <CurvedDashedArrow width={95} height={95} className="text-[#ECE006]" />
-              </div>
             </div>
+
+            {/* Exact Page-23 Looped Dashed Arrow dipping smoothly from collage bottom-right up to Target Newspapers */}
+            <svg
+              className="hidden lg:block absolute left-[468px] xl:left-[478px] -bottom-[68px] w-[178px] h-[112px] pointer-events-none select-none z-20 overflow-visible"
+              viewBox="0 0 180 115"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M 10 8 C 22 68, 56 102, 102 92 C 136 84, 148 48, 130 34 C 114 22, 98 34, 106 50 C 114 66, 142 62, 158 34 C 163 26, 166 20, 169 14"
+                stroke="#ECE006"
+                strokeWidth="2.4"
+                strokeDasharray="6 5"
+                strokeLinecap="round"
+              />
+              <polygon points="174,5 161,15 173,21" fill="#ECE006" />
+            </svg>
           </div>
         </div>
       </div>
