@@ -3,7 +3,7 @@ import ZigzagMotif from '../common/ZigzagMotif';
 
 export const StatsSection = () => {
   const [inView, setInView] = useState(false);
-  const [counts, setCounts] = useState({ clients: 0, spend: 0, students: 0 });
+  const [counts, setCounts] = useState({ clients: 150, spend: 10, students: 10 });
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export const StatsSection = () => {
           setInView(true);
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     if (sectionRef.current) {
@@ -26,10 +26,9 @@ export const StatsSection = () => {
   useEffect(() => {
     if (!inView) return;
 
-    // Animate clients to 150
-    let c = 0;
+    let c = 120;
     const timerC = setInterval(() => {
-      c += 3;
+      c += 5;
       if (c >= 150) {
         c = 150;
         clearInterval(timerC);
@@ -37,78 +36,53 @@ export const StatsSection = () => {
       setCounts((prev) => ({ ...prev, clients: c }));
     }, 25);
 
-    // Animate spend to 10
-    let s = 0;
-    const timerS = setInterval(() => {
-      s += 1;
-      if (s >= 10) {
-        s = 10;
-        clearInterval(timerS);
-      }
-      setCounts((prev) => ({ ...prev, spend: s }));
-    }, 120);
-
-    // Animate students to 10
-    let st = 0;
-    const timerSt = setInterval(() => {
-      st += 1;
-      if (st >= 10) {
-        st = 10;
-        clearInterval(timerSt);
-      }
-      setCounts((prev) => ({ ...prev, students: st }));
-    }, 120);
-
-    return () => {
-      clearInterval(timerC);
-      clearInterval(timerS);
-      clearInterval(timerSt);
-    };
+    return () => clearInterval(timerC);
   }, [inView]);
 
   return (
     <section
       id="stats"
       ref={sectionRef}
-      className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5"
+      className="relative w-full bg-[#030303] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
     >
+      {/* Subtle dark grain overlay */}
+      <div className="absolute inset-0 hero-grain opacity-40 pointer-events-none z-0" />
+
       {/* Decorative Corner Motifs */}
-      <div className="hidden sm:block absolute top-24 right-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
+        <ZigzagMotif width={78} height={36} />
       </div>
-      <div className="hidden sm:block absolute bottom-6 left-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute -bottom-2 left-4 md:left-8 z-20 pointer-events-none">
+        <ZigzagMotif width={74} height={34} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-10 sm:gap-16">
-        {/* Heading: About Empowering Brands Inspiring Entrepreneurs */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-10 md:gap-12">
+        {/* Heading: About Empowering Brands / Inspiring Entrepreneurs */}
         <div className="max-w-3xl">
-          <h2 className="text-[2rem] sm:text-5xl md:text-6xl font-black text-[#F2E206] font-headline tracking-tight leading-tight">
+          <h2 className="text-[1.85rem] sm:text-4xl md:text-[2.75rem] font-bold text-[#F2E206] font-cover tracking-[-0.02em] leading-[1.12]">
             About Empowering{" "}
-            <span className="relative inline-block text-[#F2E206] mx-1">
+            <span className="relative inline-block text-[#F2E206] mx-0.5">
               Brands
-              {/* Hand-drawn red circle/oval accent around "Brands" */}
+              {/* Hand-drawn sketchy double-loop red oval around "Brands" */}
               <svg
                 className="absolute -inset-x-4 -inset-y-2.5 w-[calc(100%+32px)] h-[calc(100%+20px)] pointer-events-none select-none"
-                viewBox="0 0 220 80"
+                viewBox="0 0 220 82"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <ellipse
                   cx="110"
-                  cy="40"
+                  cy="41"
                   rx="102"
-                  ry="32"
+                  ry="29"
                   stroke="#E52E2E"
-                  strokeWidth="4"
-                  strokeDasharray="4 2 200 4"
-                  transform="rotate(-2 110 40)"
-                  className="opacity-95"
+                  strokeWidth="2.8"
+                  transform="rotate(-2 110 41)"
                 />
                 <path
-                  d="M 12 45 C 50 78, 170 76, 212 36"
+                  d="M 18 52 C 58 76, 178 72, 210 34 C 220 18, 175 10, 108 12"
                   stroke="#E52E2E"
-                  strokeWidth="3.5"
+                  strokeWidth="2.4"
                   strokeLinecap="round"
                 />
               </svg>
@@ -118,75 +92,102 @@ export const StatsSection = () => {
           </h2>
         </div>
 
-        {/* Big Stat Callouts Joined by Segmented Dashed Connectors (never crossing numbers) */}
-        <div className="relative w-full my-auto py-8">
-          {/* Two Segmented Dashed White Connectors between columns (matching Page-04) */}
-          <div className="hidden lg:block absolute inset-0 pointer-events-none">
-            <svg className="w-full h-full" viewBox="0 0 1000 180" fill="none" preserveAspectRatio="none">
-              {/* Gap 1: Clients Served -> Ads Spend */}
-              <path
-                d="M 220 46 C 275 8, 315 108, 382 42"
-                stroke="#FFFFFF"
-                strokeWidth="3"
-                strokeDasharray="7 7"
-                strokeLinecap="round"
-                className="opacity-70"
-              />
-              <circle cx="220" cy="46" r="4" fill="#FFFFFF" className="opacity-80" />
-              <circle cx="382" cy="42" r="4" fill="#FFFFFF" className="opacity-80" />
+        {/* Desktop Stair-Stepped Stage + Dashed White S-Curves (matching Slide 1:1) */}
+        <div className="hidden md:block relative w-full h-[330px] lg:h-[370px] mt-4">
+          {/* Segmented Dashed White Connectors with Endpoint Dots */}
+          <svg
+            className="absolute inset-0 w-full h-full pointer-events-none z-0"
+            viewBox="0 0 1200 360"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            {/* Curve 1: Clients Served. -> Ads Spend */}
+            <path
+              d="M 305 64 C 345 14, 385 6, 405 62 C 420 108, 445 112, 472 72"
+              stroke="#FFFFFF"
+              strokeWidth="2.5"
+              strokeDasharray="6 7"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle cx="305" cy="64" r="4.5" fill="#FFFFFF" />
+            <circle cx="472" cy="72" r="4.5" fill="#FFFFFF" />
 
-              {/* Gap 2: Ads Spend -> Students Mentored */}
-              <path
-                d="M 618 42 C 685 12, 715 112, 782 52"
-                stroke="#FFFFFF"
-                strokeWidth="3"
-                strokeDasharray="7 7"
-                strokeLinecap="round"
-                className="opacity-70"
-              />
-              <circle cx="618" cy="42" r="4" fill="#FFFFFF" className="opacity-80" />
-              <circle cx="782" cy="52" r="4" fill="#FFFFFF" className="opacity-80" />
-            </svg>
+            {/* Curve 2: Ads Spend -> Students Mentored */}
+            <path
+              d="M 780 78 C 825 62, 855 86, 845 148 C 835 204, 875 224, 916 246"
+              stroke="#FFFFFF"
+              strokeWidth="2.5"
+              strokeDasharray="6 7"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle cx="780" cy="78" r="4.5" fill="#FFFFFF" />
+            <circle cx="916" cy="246" r="4.5" fill="#FFFFFF" />
+          </svg>
+
+          {/* Stat 1: Top-Left */}
+          <div className="absolute top-[12%] left-[4%] lg:left-[6%] flex flex-col items-center text-center z-10">
+            <span className="text-xl lg:text-[1.45rem] font-semibold text-white mb-1 font-display tracking-tight">
+              Clients Served .
+            </span>
+            <div className="text-5xl lg:text-[4rem] font-extrabold text-white font-cover tracking-[-0.03em] leading-none">
+              {counts.clients}+
+            </div>
           </div>
 
-          {/* Stat Numbers Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 relative z-10">
-            {/* Stat 1: Clients Served */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left group">
-              <span className="text-xl sm:text-2xl font-bold text-white mb-2 font-headline">
-                Clients Served .
-              </span>
-              <div className="text-6xl sm:text-7xl md:text-8xl font-black text-white font-headline tracking-tighter group-hover:text-[#F2E206] transition-colors">
-                {counts.clients}
-                <span className="text-[#F2E206]">+</span>
-              </div>
+          {/* Stat 2: Center Step Down */}
+          <div className="absolute top-[20%] left-[52%] -translate-x-1/2 flex flex-col items-center text-center z-10">
+            <span className="text-xl lg:text-[1.45rem] font-semibold text-white mb-1 font-display tracking-tight">
+              Ads Spend
+            </span>
+            <div className="text-5xl lg:text-[4rem] font-extrabold text-white font-cover tracking-[-0.04em] leading-none whitespace-nowrap">
+              {counts.spend}million+
             </div>
+          </div>
 
-            {/* Stat 2: Ads Spend */}
-            <div className="flex flex-col items-center text-center group">
-              <span className="text-xl sm:text-2xl font-bold text-white mb-2 font-headline">
-                Ads Spend
-              </span>
-              <div className="text-6xl sm:text-7xl md:text-8xl font-black text-white font-headline tracking-tighter group-hover:text-[#F2E206] transition-colors">
-                {counts.spend}
-                <span className="text-4xl sm:text-5xl md:text-6xl">million</span>
-                <span className="text-[#F2E206]">+</span>
-              </div>
-            </div>
-
-            {/* Stat 3: Students Mentored */}
-            <div className="flex flex-col items-center md:items-end text-center md:text-right group">
-              <span className="text-xl sm:text-2xl font-bold text-white mb-2 font-headline">
-                Students Mentored
-              </span>
-              <div className="text-6xl sm:text-7xl md:text-8xl font-black text-white font-headline tracking-tighter group-hover:text-[#F2E206] transition-colors">
-                {counts.students}k<span className="text-[#F2E206]">+</span>
-              </div>
+          {/* Stat 3: Bottom-Right Step Down */}
+          <div className="absolute bottom-[4%] right-[4%] lg:right-[6%] flex flex-col items-center text-center z-10">
+            <span className="text-xl lg:text-[1.45rem] font-semibold text-white mb-1 font-display tracking-tight leading-tight">
+              Students
+              <br />
+              Mentored
+            </span>
+            <div className="text-5xl lg:text-[4rem] font-extrabold text-white font-cover tracking-[-0.03em] leading-none mt-1">
+              {counts.students}k+
             </div>
           </div>
         </div>
 
-        <div className="h-4" />
+        {/* Mobile Clean Vertical Stack (< md) */}
+        <div className="md:hidden grid grid-cols-1 gap-10 py-2">
+          <div className="flex flex-col items-center text-center">
+            <span className="text-lg font-semibold text-white mb-1 font-display">
+              Clients Served .
+            </span>
+            <div className="text-5xl font-extrabold text-white font-cover tracking-tight">
+              {counts.clients}+
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center text-center">
+            <span className="text-lg font-semibold text-white mb-1 font-display">
+              Ads Spend
+            </span>
+            <div className="text-5xl font-extrabold text-white font-cover tracking-tight">
+              {counts.spend}million+
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center text-center">
+            <span className="text-lg font-semibold text-white mb-1 font-display">
+              Students Mentored
+            </span>
+            <div className="text-5xl font-extrabold text-white font-cover tracking-tight">
+              {counts.students}k+
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

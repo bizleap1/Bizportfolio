@@ -3,101 +3,87 @@ import ZigzagMotif from '../common/ZigzagMotif';
 
 export const SocialDeepDiveSection = () => {
   return (
-    <section id="social-deepdive" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section
+      id="social-deepdive"
+      className="relative w-full bg-[#030303] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
+    >
+      <div className="absolute inset-0 hero-grain opacity-40 pointer-events-none z-0" />
+
       {/* Decorative Corner Motifs */}
-      <div className="hidden sm:block absolute top-24 right-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
+        <ZigzagMotif width={78} height={36} />
       </div>
-      <div className="hidden sm:block absolute bottom-6 left-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute -bottom-2 left-4 md:left-8 z-20 pointer-events-none">
+        <ZigzagMotif width={74} height={34} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 my-auto py-2 sm:py-4">
-        {/* Left Column: Heading and Bullet Points */}
-        <div className="w-full lg:w-1/2 flex flex-col justify-center">
-          <h2 className="text-[2.1rem] sm:text-5xl md:text-6xl font-black text-[#F2E206] font-headline tracking-tight mb-6 sm:mb-12 leading-tight">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-10 my-auto py-2">
+        {/* Left Column: Heading and Clean Bullet List (1:1 matching Slide) */}
+        <div className="w-full lg:w-[52%] flex flex-col justify-center">
+          <h2 className="text-[2rem] sm:text-5xl md:text-[3.1rem] font-bold text-[#F2E206] font-cover tracking-[-0.025em] mb-6 sm:mb-9 leading-tight">
             Social-Media Marketing
           </h2>
 
-          <ul className="space-y-4 sm:space-y-8 text-base sm:text-xl md:text-2xl font-semibold text-zinc-100">
-            {/* Bullet 1 */}
+          <ul className="space-y-4 sm:space-y-5 text-base sm:text-xl md:text-[1.42rem] font-normal text-white font-display leading-[1.35]">
             <li className="flex items-start gap-3.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-white mt-2.5 shrink-0" />
               <span>
-                <strong className="text-[#F2E206] font-bold">Build, grow & engage brand</strong>{" "}
+                <span className="text-[#ECE006]">Build, grow &amp; engage brand</span>{" "}
                 audience online
               </span>
             </li>
 
-            {/* Bullet 2 */}
             <li className="flex items-start gap-3.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-white mt-2.5 shrink-0" />
               <span>
-                <strong className="text-[#F2E206] font-bold">Platforms:</strong> Instagram,
-                Facebook, LinkedIn, X, YouTube
+                <span className="text-[#ECE006]">Platforms:</span> Instagram, Facebook,
+                LinkedIn, X, YouTube
               </span>
             </li>
 
-            {/* Bullet 3 */}
             <li className="flex items-start gap-3.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-white mt-2.5 shrink-0" />
               <span>
-                <strong className="text-[#F2E206] font-bold">Services:</strong> Strategy,
-                Content Creation, Ads, Community Management
+                <span className="text-[#ECE006]">Services:</span> Strategy, Content
+                Creation, Ads, Community Management
               </span>
             </li>
 
-            {/* Bullet 4 */}
             <li className="flex items-start gap-3.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-white mt-2.5 shrink-0" />
               <span>
-                <strong className="text-[#F2E206] font-bold">Focus:</strong> Awareness, Leads,
+                <span className="text-[#ECE006]">Focus:</span> Awareness, Leads,
                 Conversions
               </span>
             </li>
 
-            {/* Bullet 5 */}
             <li className="flex items-start gap-3.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-white mt-2.5 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-white mt-2.5 shrink-0" />
               <span>
-                <strong className="text-[#F2E206] font-bold">Approach:</strong> Data insights +
+                <span className="text-[#ECE006]">Approach:</span> Data insights +
                 Creative storytelling
               </span>
             </li>
           </ul>
         </div>
 
-        {/* Right Column: Two Phone Mockups */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center gap-3 sm:gap-6 relative pb-6 sm:pb-8">
-          {/* Phone 1: Lord of the Drinks */}
-          <div className="relative w-[46%] max-w-[190px] sm:max-w-none sm:w-60 md:w-68 rounded-[1.5rem] sm:rounded-[2.5rem] p-1 sm:p-1.5 bg-zinc-900 border-2 border-zinc-700/80 shadow-2xl transition-transform duration-300 hover:-translate-y-2 will-change-transform group">
-            <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[2.2rem] bg-black">
-              <img
-                src="/assets/social/phone_lord_drinks.png"
-                alt="Lord of the Drinks Nagpur Instagram Feed"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            {/* Phone subtle glare */}
-            <div className="absolute inset-0 rounded-[1.5rem] sm:rounded-[2.5rem] bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none" />
-          </div>
+        {/* Right Column: Dual Level iPhone Hardware Mockups (no outer wrapper boxes or vertical stagger) */}
+        <div className="w-full lg:w-[48%] flex items-center justify-center gap-3 sm:gap-5 relative">
+          <img
+            src="/assets/social/phone_lord_drinks.png"
+            alt="Lord of the Drinks Nagpur Instagram Feed"
+            className="w-[47%] max-w-[200px] sm:max-w-none sm:w-56 md:w-64 h-auto object-contain mix-blend-lighten transition-transform duration-300 hover:-translate-y-1.5 will-change-transform"
+            loading="lazy"
+            decoding="async"
+          />
 
-          {/* Phone 2: Tunwal e-Motors */}
-          <div className="relative w-[46%] max-w-[190px] sm:max-w-none sm:w-60 md:w-68 rounded-[1.5rem] sm:rounded-[2.5rem] p-1 sm:p-1.5 bg-zinc-900 border-2 border-zinc-700/80 shadow-2xl transition-transform duration-300 hover:-translate-y-2 will-change-transform group translate-y-4 sm:translate-y-8">
-            <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[2.2rem] bg-black">
-              <img
-                src="/assets/social/phone_tunwal.png"
-                alt="Tunwal e-Motors Instagram Feed"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            {/* Phone subtle glare */}
-            <div className="absolute inset-0 rounded-[1.5rem] sm:rounded-[2.5rem] bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none" />
-          </div>
+          <img
+            src="/assets/social/phone_tunwal.png"
+            alt="Tunwal e-Motors Instagram Feed"
+            className="w-[47%] max-w-[200px] sm:max-w-none sm:w-56 md:w-64 h-auto object-contain mix-blend-lighten transition-transform duration-300 hover:-translate-y-1.5 will-change-transform"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>

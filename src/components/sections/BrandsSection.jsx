@@ -7,78 +7,83 @@ export const BrandsSection = () => {
   const currentCategory = BRAND_CATEGORIES[activeTab];
 
   return (
-    <section id="brands" className="relative w-full flex flex-col justify-between pt-20 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-10 md:px-14 overflow-hidden z-10 border-t border-white/5">
+    <section
+      id="brands"
+      className="relative w-full bg-[#030303] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
+    >
+      <div className="absolute inset-0 hero-grain opacity-40 pointer-events-none z-0" />
+
       {/* Decorative Corner Motifs */}
-      <div className="hidden sm:block absolute top-24 right-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
+        <ZigzagMotif width={78} height={36} />
       </div>
-      <div className="hidden sm:block absolute bottom-6 left-8 z-20">
-        <ZigzagMotif width={110} height={46} />
+      <div className="hidden sm:block absolute -bottom-2 left-4 md:left-8 z-20 pointer-events-none">
+        <ZigzagMotif width={74} height={34} />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col gap-5 sm:gap-8">
-        {/* Section Heading & Subtitle */}
-        <div>
-          <h2 className="text-[2.1rem] sm:text-5xl md:text-6xl font-extrabold text-[#F2E206] font-headline tracking-tight leading-tight sm:leading-none mb-2">
-            Curated Brand Partnerships
-          </h2>
-          <p className="text-lg sm:text-2xl font-bold text-white font-headline capitalize">
-            {currentCategory.subtitle}
-          </p>
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-8">
+        {/* Top Header + Clean Category Selector */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-[2rem] sm:text-5xl md:text-[3.1rem] font-bold text-[#F2E206] font-cover tracking-[-0.025em] leading-[1.05]">
+              Curated Brand Partnerships
+            </h2>
+            <p className="text-lg sm:text-2xl font-bold text-white font-display mt-1">
+              {currentCategory.subtitle}
+            </p>
+          </div>
+
+          {/* Subtle Category Tabs */}
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {BRAND_CATEGORIES.map((cat, idx) => {
+              const isActive = activeTab === idx;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveTab(idx)}
+                  className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                    isActive
+                      ? "bg-[#ECE006] text-black font-bold"
+                      : "bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800/80"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Tab Switcher (horizontal scroll on narrow mobile, wraps cleanly on tablet+) */}
-        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-3 border-b border-zinc-800">
-          {BRAND_CATEGORIES.map((cat, idx) => {
-            const isActive = activeTab === idx;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveTab(idx)}
-                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 ${
-                  isActive
-                    ? "bg-[#F2E206] text-black shadow-lg shadow-[#F2E206]/20 font-bold"
-                    : "bg-zinc-900/90 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-zinc-800"
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 2-Row x 4-Column Grid of Brand Logos */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 my-auto">
+        {/* 2-Row x 4-Column Floating Borderless Brand Grid (1:1 matching reference slides) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12 py-4">
           {currentCategory.brands.map((brand, idx) => (
             <div
               key={`${brand.name}-${idx}`}
-              className="bg-black/60 rounded-2xl p-3 sm:p-6 border border-zinc-900 flex flex-col items-center justify-between text-center group hover:border-[#F2E206]/40 hover:bg-zinc-900/40 transition-colors duration-300 min-h-[145px] sm:min-h-[180px]"
+              className="flex flex-col items-center justify-between text-center group"
             >
-              {/* Brand Logo Crop */}
-              <div className="w-full flex-1 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden">
+              {/* Floating Brand Logo cleanly blended onto #030303 canvas */}
+              <div className="w-full h-24 sm:h-28 md:h-32 flex items-center justify-center p-2">
                 <img
                   src={brand.logo}
                   alt={brand.name}
-                  className="max-h-20 sm:max-h-28 w-auto max-w-full object-contain filter brightness-95 group-hover:brightness-110 group-hover:scale-105 transition-transform duration-300 will-change-transform"
+                  className="max-h-20 sm:max-h-24 md:max-h-28 w-auto max-w-[180px] object-contain mix-blend-lighten transition-transform duration-300 group-hover:scale-105 will-change-transform"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
 
-              {/* Brand Caption */}
-              <div className="pt-2 border-t border-white/5 w-full">
-                <h4 className="text-xs sm:text-sm font-bold text-white tracking-wide uppercase font-headline">
+              {/* Clean Serif Captions centered below logo */}
+              <div className="mt-2 sm:mt-3 w-full">
+                <h4 className="text-[11px] sm:text-xs font-bold text-white tracking-wider uppercase font-serifDisplay leading-snug">
                   {brand.name}
                 </h4>
-                <p className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-wider uppercase mt-0.5">
+                <p className="text-[10px] sm:text-xs text-zinc-200 font-semibold tracking-wider uppercase font-serifDisplay mt-0.5">
                   ({brand.city})
                 </p>
               </div>
             </div>
           ))}
         </div>
-
-        <div className="h-4" />
       </div>
     </section>
   );
