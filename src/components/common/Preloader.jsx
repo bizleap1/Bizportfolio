@@ -26,14 +26,16 @@ export const Preloader = ({ onReady }) => {
       }, 220);
     };
 
-    const fontPromise = document.fonts ? document.fonts.ready : Promise.resolve();
-    const minWait = new Promise((r) => setTimeout(r, 450));
+    const fontPromise = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))])
+      : Promise.resolve();
+    const minWait = new Promise((r) => setTimeout(r, 400));
     const loadPromise =
       document.readyState === 'complete'
         ? Promise.resolve()
         : new Promise((r) => {
             window.addEventListener('load', r, { once: true });
-            setTimeout(r, 1800);
+            setTimeout(r, 1400);
           });
 
     Promise.all([fontPromise, minWait, loadPromise]).then(finishLoading);
@@ -48,7 +50,7 @@ export const Preloader = ({ onReady }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col items-center justify-center px-6 transition-opacity duration-400 will-change-[opacity] ${
+      className={`fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col items-center justify-center px-6 transition-opacity duration-500 will-change-[opacity] ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       aria-hidden={fading}

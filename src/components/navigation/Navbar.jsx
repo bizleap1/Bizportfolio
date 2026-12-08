@@ -20,8 +20,9 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY > 120);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -43,14 +44,16 @@ export const Navbar = () => {
   return (
     <>
       <nav
-        className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-8 max-w-7xl mx-auto flex items-center justify-between pointer-events-none"
+        className={`fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-8 max-w-7xl mx-auto flex items-center justify-between transition-all duration-300 pointer-events-none ${
+          scrolled || mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+        }`}
       >
         {/* Floating Capsule */}
         <div
-          className={`w-full flex items-center justify-between px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border transition-colors duration-300 pointer-events-auto ${
-            scrolled
-              ? 'bg-[#0E0E0E]/95 sm:backdrop-blur-md border-zinc-700/80 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
-              : 'bg-black/65 sm:backdrop-blur-xs border-zinc-800/50'
+          className={`w-full flex items-center justify-between px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border transition-colors duration-300 ${
+            scrolled || mobileMenuOpen
+              ? 'pointer-events-auto bg-[#0E0E0E]/95 sm:backdrop-blur-md border-zinc-700/80 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
+              : 'pointer-events-none bg-black/65 sm:backdrop-blur-xs border-zinc-800/50'
           }`}
         >
           {/* Logo */}
