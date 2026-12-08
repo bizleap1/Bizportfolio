@@ -25,38 +25,35 @@ export const AsteriskStar = ({ className = "", size = 60 }) => {
 };
 
 /**
- * CurvedDashedArrow - Curved connector arrow matching the PDF hand-drawn motifs
+ * CurvedDashedArrow - Looped cursive dashed connector arrow with filled triangle head
+ * matching the reference About Us design.
  */
 export const CurvedDashedArrow = ({
   className = "",
   flip = false,
-  width = 100,
-  height = 80,
-  strokeColor = "#F2E206",
+  width = 86,
+  height = 96,
+  strokeColor = "#ECE006",
 }) => {
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 100 80"
+      viewBox="0 0 110 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`pointer-events-none select-none ${flip ? "-scale-x-100" : ""} ${className}`}
     >
+      {/* Curving cursive dashed path with loop-de-loop */}
       <path
-        d="M 10 70 C 25 75, 45 60, 50 35 C 55 15, 75 15, 85 20"
+        d="M 10 110 C 42 106, 70 86, 68 58 C 66 42, 42 44, 42 62 C 42 78, 72 78, 76 46 C 78 32, 74 22, 70 16"
         stroke={strokeColor}
-        strokeWidth="3"
+        strokeWidth="2.8"
         strokeDasharray="6 6"
         strokeLinecap="round"
       />
-      <path
-        d="M 80 12 L 92 20 L 82 28"
-        stroke={strokeColor}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {/* Solid filled triangular arrowhead */}
+      <polygon points="69,6 60,20 75,18" fill={strokeColor} />
     </svg>
   );
 };
