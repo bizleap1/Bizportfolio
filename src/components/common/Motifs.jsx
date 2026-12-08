@@ -1,21 +1,25 @@
 import React from 'react';
 
 /**
- * AsteriskStar - Yellow 6-ray star motif used on Cover slide next to 'Portfolio'
+ * AsteriskStar - Yellow 8-ray flat-capped star motif sitting behind top-left of 'P' in Portfolio
  */
 export const AsteriskStar = ({ className = "", size = 60 }) => {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 60 60"
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`text-[#F2E206] select-none ${className}`}
+      className={`text-[#ECE006] select-none ${className}`}
     >
-      <line x1="30" y1="6" x2="30" y2="54" stroke="#F2E206" strokeWidth="6" strokeLinecap="round" />
-      <line x1="8" y1="20" x2="52" y2="40" stroke="#F2E206" strokeWidth="6" strokeLinecap="round" />
-      <line x1="8" y1="40" x2="52" y2="20" stroke="#F2E206" strokeWidth="6" strokeLinecap="round" />
+      {/* 8-ray symmetrical asterisk with crisp flat ends (butt caps) */}
+      <g stroke="#ECE006" strokeWidth="8.5" strokeLinecap="butt">
+        <line x1="50" y1="6" x2="50" y2="94" />
+        <line x1="6" y1="50" x2="94" y2="50" />
+        <line x1="19" y1="19" x2="81" y2="81" />
+        <line x1="81" y1="19" x2="19" y2="81" />
+      </g>
     </svg>
   );
 };
