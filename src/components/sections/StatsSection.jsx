@@ -133,7 +133,7 @@ export const StatsSection = () => {
             <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
               Clients Served .
             </span>
-            <div className="text-6xl lg:text-[4.65rem] font-normal text-white font-condensed tracking-normal leading-[0.95]">
+            <div className="text-5xl lg:text-[4.15rem] font-normal text-white font-condensed tracking-[-0.015em] leading-[0.95]">
               {counts.clients}+
             </div>
           </div>
@@ -143,7 +143,7 @@ export const StatsSection = () => {
             <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
               Ads Spend
             </span>
-            <div className="text-6xl lg:text-[4.65rem] font-normal text-white font-condensed tracking-normal leading-[0.95] whitespace-nowrap">
+            <div className="text-5xl lg:text-[4.15rem] font-normal text-white font-condensed tracking-[-0.015em] leading-[0.95] whitespace-nowrap">
               {counts.spend}million+
             </div>
           </div>
@@ -155,7 +155,7 @@ export const StatsSection = () => {
               <br />
               Mentored
             </span>
-            <div className="text-6xl lg:text-[4.65rem] font-normal text-white font-condensed tracking-normal leading-[0.95] mt-1">
+            <div className="text-5xl lg:text-[4.15rem] font-normal text-white font-condensed tracking-[-0.015em] leading-[0.95] mt-1">
               {counts.students}k+
             </div>
           </div>
