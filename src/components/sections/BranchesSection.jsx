@@ -25,11 +25,11 @@ export const BranchesSection = () => {
       className="relative w-full min-h-[100svh] md:min-h-[720px] md:h-screen bg-[#030303] overflow-hidden z-10"
     >
       {/* Top-Left Skewed Yellow Slashes + Parallelogram Badge ("// [ Our Branches ]") */}
-      <div className="absolute top-24 sm:top-24 left-4 sm:left-8 md:left-7 z-30 flex items-stretch gap-1.5 sm:gap-2 select-none">
+      <div className="absolute top-20 sm:top-24 left-3 sm:left-6 md:left-7 z-30 flex items-stretch gap-1.5 sm:gap-2 select-none">
         <span className="w-1.5 sm:w-2 bg-[#ECE006] -skew-x-[26deg] block" />
         <span className="w-1.5 sm:w-2 bg-[#ECE006] -skew-x-[26deg] block" />
-        <div className="bg-[#ECE006] -skew-x-[26deg] px-4 sm:px-6 py-1 sm:py-1.5 shadow-lg">
-          <h2 className="skew-x-[26deg] text-xl sm:text-3xl md:text-[2.1rem] font-extrabold text-[#0A0A0A] font-display tracking-tight leading-tight whitespace-nowrap">
+        <div className="bg-[#ECE006] -skew-x-[26deg] px-4 sm:px-6 py-0.5 sm:py-1 shadow-lg">
+          <h2 className="skew-x-[26deg] text-lg sm:text-2xl md:text-[1.85rem] font-extrabold text-[#0A0A0A] font-display tracking-tight leading-tight whitespace-nowrap">
             Our Branches
           </h2>
         </div>
@@ -50,7 +50,9 @@ export const BranchesSection = () => {
         {BRANCHES.map((branch) => (
           <div
             key={branch.id}
-            className="relative w-full h-[360px] sm:h-[420px] md:h-full overflow-hidden group"
+            className={`relative w-full ${
+              branch.id === 'nagpur' ? 'h-[450px] sm:h-[480px]' : 'h-[360px] sm:h-[420px]'
+            } md:h-full overflow-hidden group`}
           >
             <img
               src={branch.image}
@@ -58,7 +60,7 @@ export const BranchesSection = () => {
               loading="eager"
               decoding="async"
               className={`w-full h-full object-cover ${
-                branch.id === 'nagpur' ? 'object-top md:object-center' : 'object-center'
+                branch.id === 'nagpur' ? 'object-top' : 'object-center'
               } transition-transform duration-700 ease-out group-hover:scale-[1.03] will-change-transform`}
             />
             {/* Subtle bottom vignette matching slide depth */}
