@@ -45,8 +45,8 @@ export const StatsSection = () => {
       ref={sectionRef}
       className="relative w-full bg-[#060606] flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-24 px-5 sm:px-10 md:px-14 overflow-hidden z-10"
     >
-      {/* Exact Mottled Charcoal Canvas Grain extracted from Slide */}
-      <div className="absolute inset-0 hero-grain opacity-100 pointer-events-none z-0" />
+      {/* Subtle Near-Plain Matte Black Grain */}
+      <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
 
       {/* Decorative Corner Motifs */}
       <div className="hidden sm:block absolute top-20 sm:top-24 right-6 md:right-12 z-20 pointer-events-none">
@@ -103,35 +103,35 @@ export const StatsSection = () => {
             fill="none"
             preserveAspectRatio="none"
           >
-            {/* Curve 1: Clients Served. (x=285,y=46) -> deep dip -> gentle flat entry to Ads Spend (x=526,y=84) */}
+            {/* Curve 1: Clients Served (x=242,y=48) -> deep dip -> gentle flat entry to Ads Spend (x=540,y=84) */}
             <path
-              d="M 285 46 C 325 2, 362 12, 378 64 C 394 114, 438 106, 526 84"
+              d="M 242 48 C 296 2, 352 12, 376 64 C 398 114, 444 106, 540 84"
               stroke="#FFFFFF"
               strokeWidth="2.3"
               strokeDasharray="4 6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="285" cy="46" r="4" fill="#FFFFFF" />
-            <circle cx="526" cy="84" r="4" fill="#FFFFFF" />
+            <circle cx="242" cy="48" r="4" fill="#FFFFFF" />
+            <circle cx="540" cy="84" r="4" fill="#FFFFFF" />
 
-            {/* Curve 2: Ads Spend (x=706,y=86) -> flat-right arch -> sharp S-dip -> Students (x=906,y=244) */}
+            {/* Curve 2: Ads Spend (x=694,y=86) -> flat-right arch -> sharp S-dip -> Students (x=982,y=260) */}
             <path
-              d="M 706 86 C 774 70, 824 80, 812 134 C 800 186, 822 214, 906 244"
+              d="M 694 86 C 768 70, 824 80, 816 138 C 808 194, 860 226, 982 260"
               stroke="#FFFFFF"
               strokeWidth="2.3"
               strokeDasharray="4 6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="706" cy="86" r="4" fill="#FFFFFF" />
-            <circle cx="906" cy="244" r="4" fill="#FFFFFF" />
+            <circle cx="694" cy="86" r="4" fill="#FFFFFF" />
+            <circle cx="982" cy="260" r="4" fill="#FFFFFF" />
           </svg>
 
           {/* Stat 1: Top-Left */}
           <div className="absolute top-[7%] left-[4%] lg:left-[5%] flex flex-col items-center text-center z-10">
-            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
-              Clients Served .
+            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.045em] whitespace-nowrap">
+              Clients Served
             </span>
             <div className="text-5xl lg:text-[4.15rem] font-normal text-white font-condensed tracking-[-0.015em] leading-[0.95]">
               {counts.clients}+
@@ -140,7 +140,7 @@ export const StatsSection = () => {
 
           {/* Stat 2: Center Step Down (tight dots flanking "Ads Spend") */}
           <div className="absolute top-[16.5%] left-[51.5%] -translate-x-1/2 flex flex-col items-center text-center z-10">
-            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] whitespace-nowrap">
+            <span className="text-xl lg:text-[1.55rem] font-semibold text-white mb-1 font-display tracking-[-0.045em] whitespace-nowrap">
               Ads Spend
             </span>
             <div className="text-5xl lg:text-[4.15rem] font-normal text-white font-condensed tracking-[-0.015em] leading-[0.95] whitespace-nowrap">
@@ -150,7 +150,7 @@ export const StatsSection = () => {
 
           {/* Stat 3: Bottom-Right Step Down */}
           <div className="absolute bottom-[4%] right-[4%] lg:right-[6%] flex flex-col items-center text-center z-10">
-            <span className="text-xl lg:text-[1.5rem] font-semibold text-white mb-1 font-display tracking-[-0.02em] leading-[1.05]">
+            <span className="text-xl lg:text-[1.5rem] font-semibold text-white mb-1 font-display tracking-[-0.045em] leading-[1.05]">
               Students
               <br />
               Mentored
@@ -164,28 +164,28 @@ export const StatsSection = () => {
         {/* Mobile Clean Vertical Stack (< md) */}
         <div className="md:hidden grid grid-cols-1 gap-10 py-2">
           <div className="flex flex-col items-center text-center">
-            <span className="text-lg font-semibold text-white mb-1 font-display tracking-tight">
-              Clients Served .
+            <span className="text-lg font-semibold text-white mb-1 font-display tracking-[-0.045em]">
+              Clients Served
             </span>
-            <div className="text-6xl font-normal text-white font-condensed">
+            <div className="text-6xl font-normal text-white font-condensed tracking-[-0.015em]">
               {counts.clients}+
             </div>
           </div>
 
           <div className="flex flex-col items-center text-center">
-            <span className="text-lg font-semibold text-white mb-1 font-display tracking-tight">
+            <span className="text-lg font-semibold text-white mb-1 font-display tracking-[-0.045em]">
               Ads Spend
             </span>
-            <div className="text-6xl font-normal text-white font-condensed">
+            <div className="text-6xl font-normal text-white font-condensed tracking-[-0.015em]">
               {counts.spend}million+
             </div>
           </div>
 
           <div className="flex flex-col items-center text-center">
-            <span className="text-lg font-semibold text-white mb-1 font-display tracking-tight">
+            <span className="text-lg font-semibold text-white mb-1 font-display tracking-[-0.045em]">
               Students Mentored
             </span>
-            <div className="text-6xl font-normal text-white font-condensed">
+            <div className="text-6xl font-normal text-white font-condensed tracking-[-0.015em]">
               {counts.students}k+
             </div>
           </div>
