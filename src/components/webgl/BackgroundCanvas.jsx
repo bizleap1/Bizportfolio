@@ -7,8 +7,8 @@ const GrainShader = {
   uniforms: {
     u_time: { value: 0 },
     u_resolution: { value: new THREE.Vector2(1920, 1080) },
-    u_intensity: { value: 0.075 },
-    u_color: { value: new THREE.Color("#0A0A0A") }
+    u_intensity: { value: 0.035 },
+    u_color: { value: new THREE.Color("#040404") }
   },
   vertexShader: `
     varying vec2 vUv;

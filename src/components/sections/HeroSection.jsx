@@ -7,9 +7,9 @@ export const HeroSection = () => {
   const headlineRef = useRef(null);
 
   return (
-    <section className="relative min-h-[100svh] sm:min-h-screen w-full bg-[#050505] flex flex-col justify-between pt-6 sm:pt-9 md:pt-10 pb-6 sm:pb-9 md:pb-11 px-5 sm:px-10 md:px-14 overflow-hidden z-10">
-      {/* Deep charcoal textured noise grain matching reference cover backdrop */}
-      <div className="absolute inset-0 hero-grain opacity-75 pointer-events-none z-0" />
+    <section className="relative min-h-[100svh] sm:min-h-screen w-full bg-[#030303] flex flex-col justify-between pt-6 sm:pt-9 md:pt-10 pb-6 sm:pb-9 md:pb-11 px-5 sm:px-10 md:px-14 overflow-hidden z-10">
+      {/* Subtle dark speckle texture on deep pitch-black backdrop */}
+      <div className="absolute inset-0 hero-grain opacity-50 pointer-events-none z-0" />
 
       {/* Top Bar: Original Bizleap Logo top-left & Poppins Bold 2026 top-right */}
       <header className="relative z-20 w-full flex items-start justify-between">
