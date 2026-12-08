@@ -24,6 +24,7 @@ export default {
       },
       fontFamily: {
         cover: ['"Montserrat"', 'sans-serif'],
+        condensed: ['"Anton"', 'sans-serif'],
         headline: ['"Baloo 2"', '"Poppins"', 'sans-serif'],
         nav: ['"Space Grotesk"', '"Poppins"', 'sans-serif'],
         sans: ['"Poppins"', '"Inter"', 'sans-serif'],
