@@ -24,15 +24,15 @@ export const HeroSection = () => {
       {/* Center Hero Block: *Portfolio (Montserrat ExtraBold) + Let's make your socials sell for you (Poppins Bold) */}
       <div className="relative z-20 w-full flex-1 flex flex-col items-center justify-center my-auto py-8">
         <div className="inline-flex flex-col items-center sm:items-end max-w-full">
-          {/* Main 3D Title with 8-ray flat-cut Asterisk centered right behind top-left vertex of 'P' */}
-          <div className="relative inline-block">
-            <div className="absolute top-0 -left-3.5 sm:top-1 sm:-left-6 md:top-1.5 md:-left-7 z-0 w-9 h-9 sm:w-[70px] sm:h-[70px] md:w-[82px] md:h-[82px] pointer-events-none">
+          {/* Main 3D Title with 8-ray Asterisk scaled in em & centered right behind top-left vertex of 'P' */}
+          <div className="relative inline-block text-[3.9rem] xs:text-[4.65rem] sm:text-[8.25rem] md:text-[10.8rem] lg:text-[12.8rem] leading-[0.94] font-cover">
+            <div className="absolute -top-[0.095em] -left-[0.14em] z-0 w-[0.48em] h-[0.48em] pointer-events-none">
               <AsteriskStar size="100%" className="w-full h-full" />
             </div>
 
             <h1
               ref={headlineRef}
-              className="relative z-10 text-[3.9rem] xs:text-[4.65rem] sm:text-[8.25rem] md:text-[10.8rem] lg:text-[12.8rem] font-bold tracking-[-0.03em] leading-[0.94] text-3d-portfolio font-cover select-none"
+              className="relative z-10 font-bold tracking-[-0.03em] leading-[0.94] text-3d-portfolio font-cover select-none"
             >
               Portfolio
             </h1>
