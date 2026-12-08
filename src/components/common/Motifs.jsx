@@ -14,7 +14,7 @@ export const AsteriskStar = ({ className = "", size = 60 }) => {
       className={`text-[#ECE006] select-none ${className}`}
     >
       {/* 8-ray symmetrical asterisk with crisp flat ends (butt caps) */}
-      <g stroke="#ECE006" strokeWidth="8.5" strokeLinecap="butt">
+      <g stroke="#ECE006" strokeWidth="7" strokeLinecap="butt">
         <line x1="50" y1="6" x2="50" y2="94" />
         <line x1="6" y1="50" x2="94" y2="50" />
         <line x1="19" y1="19" x2="81" y2="81" />
