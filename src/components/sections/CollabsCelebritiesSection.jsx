@@ -25,58 +25,43 @@ export const CollabsCelebritiesSection = () => {
             Our Collaborations &amp; More Team
           </h2>
 
-          <div className="relative flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10 lg:gap-16">
-            {/* Left: Crisp HD 2x2 Grid with Exact Yellow L-Brackets matching Page-23 */}
-            <div className="relative w-full max-w-[530px] shrink-0">
-              {/* Top-left horizontal-wide yellow L-bracket and bottom-right vertical-tall yellow L-bracket */}
-              <div className="hidden sm:block absolute -top-3.5 -left-3.5 w-44 h-44 bg-[#ECE006] z-0" />
+          <div className="relative flex flex-col lg:flex-row items-center lg:items-start justify-start gap-12 lg:gap-20 xl:gap-24">
+            {/* Left: Crisp Unbroken HD 2x2 Grid with Exact Yellow L-Brackets + Anchored Arrow matching Page-23 */}
+            <div className="relative w-full max-w-[540px] shrink-0">
+              {/* Top-left and bottom-right solid yellow corner brackets */}
+              <div className="hidden sm:block absolute -top-3.5 -left-3.5 w-44 h-40 bg-[#ECE006] z-0" />
               <div className="hidden sm:block absolute -bottom-3.5 -right-3.5 w-40 h-40 bg-[#ECE006] z-0" />
 
-              <div className="relative z-10 grid grid-cols-2 border border-[#ECE006] bg-black shadow-2xl aspect-[1148/1013]">
-                <div className="relative overflow-hidden group">
-                  <img
-                    src="/assets/collabs/collab1_helly_shah.jpg"
-                    alt="Helly Shah - 4.2M followers"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="relative overflow-hidden group">
-                  <img
-                    src="/assets/collabs/collab2_nita_shilimkar.jpg"
-                    alt="Nita Shilimkar - 11.6M followers"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="relative overflow-hidden group">
-                  <img
-                    src="/assets/collabs/collab3_yellow_dress.jpg"
-                    alt="Brand Commercial Face"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="relative overflow-hidden group">
-                  <img
-                    src="/assets/collabs/collab4_pink_dress.jpg"
-                    alt="Regional UGC Creator"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+              <div className="relative z-10 border-2 border-[#ECE006] bg-black shadow-2xl overflow-hidden group">
+                <img
+                  src="/assets/collabs/collab_grid_full.jpg"
+                  alt="Bizleap Influencer & Creator Collaborations - Helly Shah, Nita Shilimkar & Brand Faces"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                />
               </div>
+
+              {/* Exact Page-23 Looped Dashed Yellow Arrow starting cleanly outside bottom-right yellow bracket */}
+              <svg
+                className="hidden lg:block absolute -right-[154px] -bottom-[72px] w-[166px] h-[98px] pointer-events-none select-none z-20 overflow-visible"
+                viewBox="0 0 175 105"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M 10 20 C 26 70, 66 96, 108 82 C 136 72, 142 38, 124 28 C 108 18, 96 32, 105 46 C 116 60, 144 52, 158 24 C 161 18, 163 14, 165 10"
+                  stroke="#ECE006"
+                  strokeWidth="2.4"
+                  strokeDasharray="6 5"
+                  strokeLinecap="round"
+                />
+                <polygon points="170,2 157,12 169,18" fill="#ECE006" />
+              </svg>
             </div>
 
-            {/* Right: Clean Feature List + Exact Looped Dashed Yellow Arrow matching Page-23 */}
-            <div className="relative w-full lg:flex-1 font-display lg:pt-2">
+            {/* Right: Clean Feature List tightly spaced cleanly beside collage matching Page-23 */}
+            <div className="relative w-full lg:max-w-[520px] font-display lg:pt-2">
               <ul className="space-y-6 sm:space-y-7 text-lg sm:text-[1.45rem] font-semibold text-white">
                 <li>
                   <div className="flex items-center gap-3.5">
@@ -130,23 +115,6 @@ export const CollabsCelebritiesSection = () => {
                 </li>
               </ul>
             </div>
-
-            {/* Exact Page-23 Looped Dashed Arrow dipping smoothly from collage bottom-right up to Target Newspapers */}
-            <svg
-              className="hidden lg:block absolute left-[468px] xl:left-[478px] -bottom-[68px] w-[178px] h-[112px] pointer-events-none select-none z-20 overflow-visible"
-              viewBox="0 0 180 115"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M 10 8 C 22 68, 56 102, 102 92 C 136 84, 148 48, 130 34 C 114 22, 98 34, 106 50 C 114 66, 142 62, 158 34 C 163 26, 166 20, 169 14"
-                stroke="#ECE006"
-                strokeWidth="2.4"
-                strokeDasharray="6 5"
-                strokeLinecap="round"
-              />
-              <polygon points="174,5 161,15 173,21" fill="#ECE006" />
-            </svg>
           </div>
         </div>
       </div>
