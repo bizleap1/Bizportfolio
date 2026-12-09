@@ -1,7 +1,6 @@
 import React from 'react';
 import ZigzagMotif from '../common/ZigzagMotif';
 import { TEAM_FOUNDERS, TEAM_MEMBERS } from '../../data/portfolioData';
-import { Linkedin } from 'lucide-react';
 
 export const TeamSection = () => {
   return (
@@ -19,7 +18,7 @@ export const TeamSection = () => {
         <ZigzagMotif width={74} height={34} />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-10 sm:gap-12">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-10 sm:gap-14">
         {/* Heading */}
         <div>
           <h2 className="text-4xl sm:text-5xl md:text-[3.1rem] font-bold text-[#F2E206] font-cover tracking-[-0.025em]">
@@ -27,14 +26,14 @@ export const TeamSection = () => {
           </h2>
         </div>
 
-        {/* Row 1: Co-Founders (2 Cards with Gold Ring + Tagline matching reference Image 5) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto w-full gap-6 sm:gap-8">
+        {/* Row 1: Co-Founders — Clean Borderless Circles + Name & Role Only */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto w-full gap-10 sm:gap-16">
           {TEAM_FOUNDERS.map((founder) => (
             <div
               key={founder.name}
-              className="bg-[#161618]/95 border border-zinc-800/90 hover:border-[#E5A922]/60 rounded-2xl px-6 py-8 flex flex-col items-center text-center transition-all duration-300 shadow-xl group"
+              className="flex flex-col items-center text-center group"
             >
-              <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-[2.5px] ring-[#E5A922] mb-5 transition-transform duration-300 group-hover:scale-105 will-change-transform bg-black">
+              <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-2 ring-[#ECE006]/90 mb-4 transition-transform duration-300 group-hover:scale-105 will-change-transform bg-black">
                 <img
                   src={founder.photo}
                   alt={`${founder.name} - ${founder.role}`}
@@ -44,53 +43,39 @@ export const TeamSection = () => {
                 />
               </div>
 
-              <h3 className="text-2xl font-bold text-white font-serifDisplay tracking-tight">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#ECE006] font-display tracking-tight">
                 {founder.name}
               </h3>
-              <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E5A922] mt-1.5 font-display">
+              <p className="text-xs sm:text-sm text-white font-normal mt-0.5 font-display">
                 {founder.role}
-              </p>
-              <p className="text-xs text-zinc-400 font-display mt-3 leading-relaxed max-w-[250px]">
-                {founder.tagline}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Row 2 & 3: Core Team Members (8 Cards in clean 4-column symmetrical grid matching Images 2-4) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 w-full">
+        {/* Row 2 & 3: Core Team — Clean Circles + Name & Role Only (4x2 Grid) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 max-w-6xl mx-auto w-full gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-12">
           {TEAM_MEMBERS.map((member) => (
             <div
               key={member.name}
-              className="bg-[#161618]/95 border border-zinc-800/90 hover:border-zinc-600 rounded-2xl px-5 py-7 flex flex-col items-center justify-between text-center transition-all duration-300 shadow-lg group"
+              className="flex flex-col items-center text-center group"
             >
-              <div className="flex flex-col items-center w-full">
-                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden ring-1 ring-white/25 mb-5 transition-transform duration-300 group-hover:scale-105 will-change-transform bg-white">
-                  <img
-                    src={member.photo}
-                    alt={`${member.name} - ${member.role}`}
-                    className="w-full h-full object-cover object-center"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                <h3 className="text-lg sm:text-[1.2rem] font-bold text-white font-serifDisplay leading-snug">
-                  {member.name}
-                </h3>
-                <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.11em] uppercase text-[#D89B22] mt-1.5 leading-snug font-display">
-                  {member.role}
-                </p>
+              <div className="relative w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden ring-1 ring-white/20 mb-3.5 sm:mb-4 transition-transform duration-300 group-hover:scale-105 will-change-transform bg-white">
+                <img
+                  src={member.photo}
+                  alt={`${member.name} - ${member.role}`}
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
-              <a
-                href="#contact"
-                className="mt-5 inline-flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-zinc-400 hover:text-white transition-colors font-semibold font-display"
-                aria-label={`Connect with ${member.name}`}
-              >
-                <Linkedin className="w-3.5 h-3.5 stroke-[1.75]" />
-                <span>CONNECT</span>
-              </a>
+              <h3 className="text-sm sm:text-base font-medium text-[#ECE006] font-display tracking-tight leading-snug">
+                {member.name}
+              </h3>
+              <p className="text-[11px] sm:text-xs text-zinc-200 font-normal mt-0.5 leading-snug font-display">
+                {member.role}
+              </p>
             </div>
           ))}
         </div>
