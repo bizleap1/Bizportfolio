@@ -26,7 +26,7 @@ export default {
         cover: ['"Montserrat"', 'sans-serif'],
         condensed: ['"Impact"', '"Anton"', '"Arial Narrow Bold"', 'sans-serif'],
         headline: ['"Baloo 2"', '"Poppins"', 'sans-serif'],
-        nav: ['"Space Grotesk"', '"Poppins"', 'sans-serif'],
+        nav: ['"Poppins"', 'sans-serif'],
         sans: ['"Poppins"', '"Inter"', 'sans-serif'],
         display: ['"Poppins"', 'sans-serif'],
         serifDisplay: ['"Times New Roman"', 'serif'],

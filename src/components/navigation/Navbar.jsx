@@ -47,12 +47,12 @@ export const Navbar = () => {
           </a>
 
           {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2 font-nav">
+          <div className="hidden lg:flex items-center gap-1 xl:gap-2 font-display">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-[13px] font-semibold tracking-wide text-zinc-200 hover:text-[#F2E206] px-3 py-1.5 rounded-full transition-colors hover:bg-white/5"
+                className="text-[13.5px] font-medium tracking-[-0.01em] text-zinc-200 hover:text-[#F2E206] px-3 py-1.5 rounded-full transition-colors hover:bg-white/5"
               >
                 {link.name}
               </a>
@@ -63,7 +63,7 @@ export const Navbar = () => {
           <div className="hidden sm:flex items-center gap-3">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 bg-[#F2E206] text-black text-[13px] font-bold tracking-wide px-4 py-2 rounded-full hover:bg-[#fff01f] transition-all shadow-md shadow-[#F2E206]/20 font-nav"
+              className="inline-flex items-center gap-1.5 bg-[#F2E206] text-black text-[13.5px] font-semibold tracking-[-0.01em] px-4 py-2 rounded-full hover:bg-[#fff01f] transition-all shadow-md shadow-[#F2E206]/20 font-display"
             >
               <span>Get In Touch</span>
               <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -83,7 +83,7 @@ export const Navbar = () => {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-black/95 lg:hidden flex flex-col justify-center items-center p-6 font-nav transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-black/95 lg:hidden flex flex-col justify-center items-center p-6 font-display transition-opacity duration-300 ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden={!mobileMenuOpen}
@@ -94,7 +94,7 @@ export const Navbar = () => {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-xl font-bold tracking-wide text-white hover:text-[#F2E206] font-nav transition-colors py-1"
+              className="text-xl font-semibold tracking-tight text-white hover:text-[#F2E206] font-display transition-colors py-1"
             >
               {link.name}
             </a>
@@ -102,7 +102,7 @@ export const Navbar = () => {
           <a
             href="#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-3 bg-[#F2E206] text-black font-bold tracking-wide px-8 py-3 rounded-full text-sm font-nav"
+            className="mt-3 bg-[#F2E206] text-black font-semibold tracking-tight px-8 py-3 rounded-full text-sm font-display"
           >
             Get In Touch
           </a>
