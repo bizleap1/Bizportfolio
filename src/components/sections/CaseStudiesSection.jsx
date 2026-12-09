@@ -3,52 +3,43 @@ import ZigzagMotif from '../common/ZigzagMotif';
 import { CASE_STUDIES } from '../../data/portfolioData';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const AUTO_INTERVAL_MS = 4200;
-
 export const CaseStudiesSection = () => {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isShowcaseInView, setIsShowcaseInView] = useState(false);
 
   const stageWrapperRef = useRef(null);
-  const stickyViewportRef = useRef(null);
   const lastScrolledIdxRef = useRef(-1);
-
   const total = CASE_STUDIES.length;
 
+  // Scroll or jump cleanly to a specific case study index
+  const jumpToCaseStudy = useCallback(
+    (idx) => {
+      const targetIdx = (idx + total) % total;
+      lastScrolledIdxRef.current = targetIdx;
+      setCurrentIdx(targetIdx);
+
+      const wrapper = stageWrapperRef.current;
+      if (!wrapper || window.innerWidth < 768) return;
+      const rect = wrapper.getBoundingClientRect();
+      const scrollable = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+      // Only sync window scroll if user is inside/near the sticky wrapper
+      if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+        const wrapperTopDoc = window.scrollY + rect.top;
+        const targetY = wrapperTopDoc + ((targetIdx + 0.5) / total) * scrollable;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    },
+    [total]
+  );
+
   const prevSlide = useCallback(() => {
-    setCurrentIdx((prev) => (prev - 1 + total) % total);
-  }, [total]);
+    jumpToCaseStudy(currentIdx - 1);
+  }, [currentIdx, jumpToCaseStudy]);
 
   const nextSlide = useCallback(() => {
-    setCurrentIdx((prev) => (prev + 1) % total);
-  }, [total]);
+    jumpToCaseStudy(currentIdx + 1);
+  }, [currentIdx, jumpToCaseStudy]);
 
-  // Helper to scroll window smoothly to a specific section step inside the sticky track
-  const jumpToCaseStudy = (idx) => {
-    setCurrentIdx(idx);
-    const wrapper = stageWrapperRef.current;
-    if (!wrapper) return;
-    const rect = wrapper.getBoundingClientRect();
-    const scrollable = Math.max(1, wrapper.offsetHeight - window.innerHeight);
-    const wrapperTopDoc = window.scrollY + rect.top;
-    const targetY = wrapperTopDoc + ((idx + 0.15) / total) * scrollable;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
-  };
-
-  // Detect when Case Studies stage is active on screen
-  useEffect(() => {
-    const target = stickyViewportRef.current;
-    if (!target) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setIsShowcaseInView(entry.isIntersecting),
-      { threshold: 0.25 }
-    );
-    obs.observe(target);
-    return () => obs.disconnect();
-  }, []);
-
-  // Section-wise vertical scroll binding: scrolling down advances 01 -> 08 smoothly
+  // Pure manual section-wise vertical scroll progression (01 -> 08) without auto-scroll
   useEffect(() => {
     let rafId = null;
     const handleScroll = () => {
@@ -56,12 +47,11 @@ export const CaseStudiesSection = () => {
       rafId = requestAnimationFrame(() => {
         rafId = null;
         const wrapper = stageWrapperRef.current;
-        if (!wrapper) return;
+        if (!wrapper || window.innerWidth < 768) return;
         const rect = wrapper.getBoundingClientRect();
         const scrollable = wrapper.offsetHeight - window.innerHeight;
         if (scrollable <= 0) return;
 
-        // Only update from scroll while user is inside the sticky scroll range
         if (rect.top <= 40 && rect.bottom >= window.innerHeight - 40) {
           const progress = Math.min(0.9999, Math.max(0, -rect.top / scrollable));
           const stepIdx = Math.min(total - 1, Math.max(0, Math.floor(progress * total)));
@@ -80,27 +70,18 @@ export const CaseStudiesSection = () => {
     };
   }, [total]);
 
-  // Smooth Auto-Scroll timer while showcase is visible & unpaused
-  useEffect(() => {
-    if (!isShowcaseInView || isPaused) return;
-    const timer = setInterval(() => {
-      setCurrentIdx((prev) => (prev + 1) % total);
-    }, AUTO_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [isShowcaseInView, isPaused, total]);
-
   return (
     <section
       id="case-studies"
       className="relative w-full bg-[#030303] flex flex-col overflow-x-clip z-10"
     >
       {/* Part 1: Full-Bleed Intro Cover ("Case Stud [magnifier] 's") matching Slide 12 */}
-      <div className="relative w-full min-h-[82vh] sm:min-h-[88vh] py-28 sm:py-36 px-5 sm:px-10 md:px-14 flex flex-col items-center justify-center overflow-hidden">
+      <div className="relative w-full min-h-[80vh] sm:min-h-[86vh] py-24 sm:py-32 px-5 sm:px-10 md:px-14 flex flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 hero-grain opacity-40 pointer-events-none z-0" />
 
         {/* Top-Left Pastel Yellow & Slate-Blue Circles Motif */}
         <svg
-          className="hidden sm:block absolute top-14 left-0 w-32 h-32 md:w-44 md:h-44 pointer-events-none z-10"
+          className="hidden sm:block absolute top-0 left-0 w-36 h-36 md:w-44 md:h-44 pointer-events-none z-10"
           viewBox="0 0 180 180"
           fill="none"
         >
@@ -113,7 +94,7 @@ export const CaseStudiesSection = () => {
         </svg>
 
         {/* Top-Right & Bottom-Left Corner Zigzags */}
-        <div className="hidden sm:block absolute top-24 right-6 md:right-12 z-20 pointer-events-none">
+        <div className="hidden sm:block absolute top-14 right-6 md:right-12 z-20 pointer-events-none">
           <ZigzagMotif width={78} height={36} />
         </div>
         <div className="hidden sm:block absolute bottom-3 left-4 md:left-8 z-20 pointer-events-none">
@@ -166,7 +147,7 @@ export const CaseStudiesSection = () => {
             </span>
           </div>
 
-          {/* 5 Indicator Dots matching Cover Slide (click jumps into Showcase) */}
+          {/* 5 Indicator Dots matching Cover Slide */}
           <button
             type="button"
             onClick={() => jumpToCaseStudy(0)}
@@ -183,18 +164,32 @@ export const CaseStudiesSection = () => {
         </div>
       </div>
 
-      {/* Part 2: Sticky Scroll-Driven + Auto-Scrolling Section-Wise Case Study Stage */}
+      {/* Part 2: Scroll-Driven Section-Wise Case Study Stage + Left/Right Side Arrows (No Auto-Scroll / No Bottom Counter) */}
       <div
         ref={stageWrapperRef}
         className="relative w-full md:h-[420vh]"
         id="case-studies-showcase"
       >
-        <div
-          ref={stickyViewportRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="md:sticky md:top-0 w-full min-h-[600px] sm:min-h-[640px] md:h-[100dvh] bg-[#030303] flex flex-col justify-between overflow-hidden border-t border-zinc-900/60"
-        >
+        <div className="md:sticky md:top-0 w-full min-h-[600px] sm:min-h-[640px] md:h-[100dvh] bg-[#030303] flex flex-col justify-between overflow-hidden">
+          {/* Left & Right Side Navigation Arrows */}
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous case study"
+            className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-zinc-500/80 bg-black/75 backdrop-blur-sm text-white hover:border-[#F2E206] hover:text-[#F2E206] hover:bg-black flex items-center justify-center transition-all shadow-lg"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next case study"
+            className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-zinc-500/80 bg-black/75 backdrop-blur-sm text-white hover:border-[#F2E206] hover:text-[#F2E206] hover:bg-black flex items-center justify-center transition-all shadow-lg"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
           {/* Horizontal Full-Width Sliding Track across all 8 Case Studies */}
           <div
             className="flex-1 flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -210,7 +205,7 @@ export const CaseStudiesSection = () => {
               return (
                 <div
                   key={cs.id}
-                  className="relative w-full shrink-0 h-full min-h-[560px] sm:min-h-[620px] flex flex-col justify-between bg-[#030303] overflow-hidden"
+                  className="relative w-full shrink-0 h-full min-h-[600px] sm:min-h-[640px] flex flex-col justify-between bg-[#030303] overflow-hidden"
                 >
                   <div className="absolute inset-0 hero-grain opacity-40 pointer-events-none z-0" />
 
@@ -228,73 +223,69 @@ export const CaseStudiesSection = () => {
                     </div>
                   )}
 
-                  {/* Corner Zigzags safely clear of edge media */}
+                  {/* Corner Zigzags aligned cleanly matching presentation slides */}
                   <div
                     className={`hidden sm:block absolute right-6 md:right-12 z-20 pointer-events-none ${
-                      cs.id === 'tuli'
-                        ? 'top-[43%]'
-                        : cs.id === 'rasoi'
-                        ? 'top-[76px] md:top-[82px]'
-                        : 'top-20 md:top-24'
+                      cs.id === 'tuli' ? 'top-[43%]' : 'top-10 md:top-12'
                     }`}
                   >
                     <ZigzagMotif width={74} height={34} />
                   </div>
-                  <div className="hidden sm:block absolute bottom-2 left-2 md:left-4 z-20 pointer-events-none">
+                  <div className="hidden sm:block absolute bottom-3 left-3 md:left-6 z-20 pointer-events-none">
                     <ZigzagMotif width={70} height={32} />
                   </div>
 
-                  {/* Tuli The Grand Edge Cutouts (top-right clear below floating navbar & bottom-left arch trios) */}
+                  {/* Tuli The Grand Edge Cutouts (flush top-right & flush bottom-left matching Slide 13) */}
                   {cs.id === 'tuli' && (
                     <>
                       <img
                         src={cs.topImages}
                         alt="Tuli Culinary Showcase"
                         decoding="async"
-                        className="hidden md:block absolute top-[88px] right-10 lg:right-20 w-[250px] lg:w-[325px] h-auto object-contain z-10 pointer-events-none"
+                        className="hidden md:block absolute top-0 right-14 lg:right-24 w-[285px] lg:w-[375px] h-auto object-contain z-10 pointer-events-none"
                       />
                       <img
                         src={cs.bottomImages}
                         alt="Tuli Plating Showcase"
                         decoding="async"
-                        className="hidden md:block absolute bottom-0 left-12 lg:left-24 w-[275px] lg:w-[355px] h-auto object-contain z-10 pointer-events-none"
+                        className="hidden md:block absolute bottom-0 left-16 lg:left-28 w-[285px] lg:w-[375px] h-auto object-contain z-10 pointer-events-none"
                       />
                     </>
                   )}
 
-                  {/* Rasoi Express Edge Phones (right main screen below top zigzag + bottom 4-phone strip) */}
+                  {/* Rasoi Express Edge Phones (flush bottom 4-phone strip & clean right phone) */}
                   {cs.id === 'rasoi' && (
                     <>
                       <img
                         src={cs.mainPhone}
                         alt="Rasoi Express App UI"
                         decoding="async"
-                        className="hidden md:block absolute top-[54%] -translate-y-1/2 right-6 lg:right-12 w-40 lg:w-52 h-auto object-contain z-10 pointer-events-none drop-shadow-2xl"
+                        className="hidden md:block absolute top-[46%] -translate-y-1/2 right-16 lg:right-20 w-40 lg:w-52 h-auto object-contain z-10 pointer-events-none drop-shadow-2xl"
                       />
                       <img
                         src={cs.bottomPhones}
                         alt="Rasoi Express Screens"
                         decoding="async"
-                        className="hidden md:block absolute bottom-0 left-1/2 -translate-x-[54%] w-[330px] lg:w-[410px] h-auto object-contain z-10 pointer-events-none"
+                        className="hidden md:block absolute bottom-0 left-1/2 -translate-x-[52%] w-[340px] lg:w-[420px] h-auto object-contain z-10 pointer-events-none"
                       />
                     </>
                   )}
 
-                  {/* Solar Ark Bottom-Right Panels (Clean Transparent RGBA) */}
+                  {/* Solar Ark Bottom-Right Panels */}
                   {cs.id === 'solar_ark' && (
                     <img
                       src={cs.solarImage}
                       alt="Solar Ark Panels"
                       decoding="async"
-                      className="hidden md:block absolute bottom-0 right-4 lg:right-12 w-72 lg:w-[430px] h-auto object-contain z-10 pointer-events-none"
+                      className="hidden md:block absolute bottom-0 right-14 lg:right-20 w-72 lg:w-[430px] h-auto object-contain z-10 pointer-events-none"
                     />
                   )}
 
-                  {/* Main Case Study Foreground Stage (with top navbar clearance) */}
-                  <div className="relative z-20 flex-1 w-full max-w-[1400px] mx-auto flex flex-col justify-between pt-[82px] sm:pt-[92px] pb-16 sm:pb-20">
+                  {/* Main Case Study Foreground Stage */}
+                  <div className="relative z-20 flex-1 w-full flex flex-col justify-between pt-10 sm:pt-14 pb-10 sm:pb-12">
                     {/* Top-Left Category & Optional City */}
-                    <div className="px-5 sm:px-10 md:px-14">
-                      <h3 className="text-xl sm:text-3xl md:text-[2.2rem] font-bold text-[#F2E206] font-cover tracking-tight leading-none uppercase">
+                    <div className="w-full max-w-[1400px] mx-auto px-12 sm:px-16 md:px-20">
+                      <h3 className="text-xl sm:text-3xl md:text-[2.25rem] font-bold text-[#F2E206] font-cover tracking-tight leading-none uppercase">
                         {mainCategory}
                       </h3>
                       {cityCategory && (
@@ -304,16 +295,16 @@ export const CaseStudiesSection = () => {
                       )}
                     </div>
 
-                    {/* Middle Row: Flush Left Yellow Ribbon + Circular Logo Ring | Headline + Red Line + Copy */}
+                    {/* Middle Row: Flush Left Edge Yellow Ribbon + Circular Badge | Right Headline + Red Underline + Copy */}
                     <div
                       className={`relative w-full flex flex-col md:flex-row items-center gap-6 md:gap-12 my-auto ${
-                        cs.id === 'rasoi' ? 'pt-2 pb-20 md:pb-28' : 'py-4 sm:py-6'
+                        cs.id === 'rasoi' ? 'pt-2 pb-28 md:pb-36' : 'py-4 sm:py-6'
                       }`}
                     >
-                      {/* Flush Yellow Ribbon + Seamless Circular Badge */}
+                      {/* Seamless Left-Edge Ribbon extending flush to viewport left border + Circular Badge */}
                       <div className="relative self-start md:self-center flex items-center shrink-0">
-                        <div className="w-10 sm:w-20 md:w-28 lg:w-32 h-[70px] sm:h-[104px] md:h-[120px] bg-[#ECE006]" />
-                        <div className="relative z-10 -ml-3 sm:-ml-4 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full overflow-hidden flex items-center justify-center shrink-0">
+                        <div className="w-16 sm:w-28 md:w-36 lg:w-44 h-[74px] sm:h-[108px] md:h-[126px] bg-[#ECE006]" />
+                        <div className="relative z-10 -ml-3 sm:-ml-4 w-36 h-36 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full overflow-hidden flex items-center justify-center shrink-0">
                           <img
                             src={cs.logo}
                             alt={cs.category}
@@ -325,8 +316,8 @@ export const CaseStudiesSection = () => {
 
                       {/* Right: Headline, Thin Red Rule & Paragraph */}
                       <div
-                        className={`flex-1 px-5 sm:px-8 md:px-0 text-left ${
-                          cs.id === 'rasoi' ? 'max-w-lg lg:max-w-xl md:pr-44 lg:pr-52' : 'max-w-xl'
+                        className={`flex-1 px-14 sm:px-16 md:px-0 text-left ${
+                          cs.id === 'rasoi' ? 'max-w-lg lg:max-w-xl md:pr-52 lg:pr-64' : 'max-w-xl md:pr-16'
                         }`}
                       >
                         <h4 className="text-xl sm:text-3xl md:text-[2.15rem] font-bold text-white font-cover leading-[1.15] tracking-tight">
@@ -376,53 +367,6 @@ export const CaseStudiesSection = () => {
                 </div>
               );
             })}
-          </div>
-
-          {/* Bottom Navigation Bar + Auto-Scroll Progress Cue */}
-          <div className="relative z-30 w-full px-5 sm:px-10 md:px-14 pb-4 sm:pb-5 flex items-center justify-between gap-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={prevSlide}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-zinc-700 bg-black/85 text-white hover:border-[#F2E206] hover:text-[#F2E206] flex items-center justify-center transition-colors"
-                aria-label="Previous case study"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={nextSlide}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-zinc-700 bg-black/85 text-white hover:border-[#F2E206] hover:text-[#F2E206] flex items-center justify-center transition-colors"
-                aria-label="Next case study"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
-              {CASE_STUDIES.map((cs, idx) => (
-                <button
-                  type="button"
-                  key={cs.id}
-                  onClick={() => jumpToCaseStudy(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === currentIdx
-                      ? 'w-7 sm:w-8 bg-[#F2E206]'
-                      : 'w-2 bg-zinc-700 hover:bg-zinc-500'
-                  }`}
-                  aria-label={`View ${cs.category}`}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest text-zinc-400">
-                {isPaused ? 'Paused' : 'Auto / Scroll'}
-              </span>
-              <span className="text-zinc-300 text-xs font-mono">
-                0{currentIdx + 1} / 0{total}
-              </span>
-            </div>
           </div>
         </div>
       </div>
