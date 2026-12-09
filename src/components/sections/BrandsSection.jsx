@@ -33,18 +33,18 @@ export const BrandsSection = () => {
             </p>
           </div>
 
-          {/* All Category Filters strictly on ONE single horizontal line */}
-          <div className="w-full flex flex-nowrap items-center justify-start gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          {/* High-visibility Category Filters: wrapped cleanly on mobile, strictly single horizontal line on desktop */}
+          <div className="w-full flex flex-wrap lg:flex-nowrap items-center justify-start gap-2.5 sm:gap-3 pb-1">
             {BRAND_CATEGORIES.map((cat, idx) => {
               const isActive = activeTab === idx;
               return (
                 <button
                   key={cat.id}
                   onClick={() => setActiveTab(idx)}
-                  className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-colors duration-200 ${
+                  className={`shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] tracking-wide transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-[#ECE006] text-black font-bold"
-                      : "bg-zinc-900/80 text-zinc-300 hover:text-white border border-zinc-800/90"
+                      ? "bg-[#F2E206] text-black font-bold border border-[#F2E206] shadow-[0_0_18px_rgba(242,226,6,0.38)]"
+                      : "bg-[#1C1C22] text-white font-semibold border border-zinc-400/70 hover:border-[#F2E206] hover:bg-[#26262E] hover:text-[#F2E206]"
                   }`}
                 >
                   {cat.label}

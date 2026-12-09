@@ -1,22 +1,18 @@
 import React, { useRef } from 'react';
 import { AsteriskStar } from '../common/Motifs';
-import BizleapLogo from '../common/BizleapLogo';
 import { CONTACT_INFO } from '../../data/portfolioData';
 
 export const HeroSection = () => {
   const headlineRef = useRef(null);
 
   return (
-    <section className="relative min-h-[100svh] sm:min-h-screen w-full bg-[#030303] flex flex-col justify-between pt-6 sm:pt-9 md:pt-10 pb-6 sm:pb-9 md:pb-11 px-5 sm:px-10 md:px-14 overflow-hidden z-10">
+    <section className="relative min-h-[100svh] sm:min-h-screen w-full bg-[#030303] flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-9 md:pb-11 px-5 sm:px-10 md:px-14 overflow-hidden z-10">
       {/* Subtle dark speckle texture on deep pitch-black backdrop */}
       <div className="absolute inset-0 hero-grain opacity-50 pointer-events-none z-0" />
 
-      {/* Top Bar: Original Bizleap Logo top-left & Poppins Bold 2026 top-right */}
-      <header className="relative z-20 w-full flex items-start justify-between">
-        <a href="#" aria-label="Bizleap Home" className="inline-block">
-          <BizleapLogo size="normal" />
-        </a>
-        <span className="text-white font-display font-bold text-sm sm:text-base tracking-wide select-none pt-1">
+      {/* Year mark aligned top-right beneath top navbar bar */}
+      <header className="relative z-20 w-full flex items-center justify-end">
+        <span className="text-white font-display font-bold text-sm sm:text-base tracking-wide select-none">
           2026
         </span>
       </header>
