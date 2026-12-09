@@ -260,10 +260,30 @@ export const CASE_STUDIES = [
   },
 ];
 
+export const TEAM_FOUNDERS = [
+  {
+    name: "Akshat Soni",
+    role: "CO-FOUNDER & CEO",
+    tagline: "Driving innovation and excellence in digital marketing and brand strategy.",
+    photo: "/assets/team/founder_akshat.png",
+  },
+  {
+    name: "Kaushal B",
+    role: "CO-FOUNDER & CTO",
+    tagline: "Driving innovation and excellence in technology, engineering, and scalable growth.",
+    photo: "/assets/team/founder_kaushal.png",
+  },
+];
+
 export const TEAM_MEMBERS = [
-  { name: "Akshat Soni", role: "CEO", photo: "/assets/team/akshat_soni.png" },
-  { name: "Kaushal Banginwar", role: "CTO", photo: "/assets/team/kaushal_banginwar.png" },
-  { name: "Indrajit Kshirsagar", role: "General Manager", photo: "/assets/team/indrajit_kshirsagar.png" },
+  { name: "Samir Thube", role: "CFO", photo: "/assets/team/team_samir_thube.png" },
+  { name: "Indrajit Kshirsagar", role: "GENERAL MANAGER", photo: "/assets/team/team_indrajit_kshirsagar.png" },
+  { name: "Yash Pampattiwar", role: "SENIOR TECHNICAL CONSULTANT", photo: "/assets/team/team_yash_pampattiwar.png" },
+  { name: "Darshan Raje", role: "EDITOR & GRAPHIC DESIGNER", photo: "/assets/team/team_darshan_raje.png" },
+  { name: "Parth Deshmukh", role: "TECHNICAL LEAD", photo: "/assets/team/team_parth_deshmukh.png" },
+  { name: "Praveer Tarudkar", role: "ADS EXPERT & SOFTWARE DEVELOPER", photo: "/assets/team/team_praveer_tarudkar.png" },
+  { name: "Shreya Meshram", role: "SOFTWARE DEVELOPER", photo: "/assets/team/team_shreya_meshram.png" },
+  { name: "Chaitnya Tarekar", role: "VIDEO EDITOR", photo: "/assets/team/team_chaitnya_tarekar.png" },
 ];
 
 export const WEBSITES = [
